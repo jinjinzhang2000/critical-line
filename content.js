@@ -8,8 +8,8 @@ window.ALBUM = {
    "translation": "很可能所有的根都是实数。当然，最好能有一个严格的证明；不过在几次匆匆的徒劳尝试之后，我暂时把它放在一边。",
    "cite": "Bernhard Riemann，1859",
    "gloss": "这里的“根”是黎曼函数 ξ(t) 的根，变量关系是 s = ½ + it。t 全是实数，等价于 ζ 的零点全部落在实部为 ½ 的临界线上。例如第一个零点 ½ + 14.134725…i，对应的根就是实数 t = 14.134725…",
-   "how": "向下滚动，就沿着这条线前进。黑色曲线是 Hardy 的 Z(t)，即 ζ 函数在临界线上的取值，Z 为正时在线右侧、填橙色，为负时在线左侧、填灰色，和封面的橙与黑一样；它每穿过一次这条线，就是一个零点。前十个零点，留给这张专辑的十首曲子。打开右下角的声音，经过零点时会听到它的音高，频率是零点高度乘以 16 Hz；也可以直接点卡片上的音高试听。",
-   "howShort": "向下滚动，沿着这条线前进。打开右下角的声音，经过零点时会听到它的音高。",
+   "how": "向下滚动，就沿着这条线前进。黑色曲线是 Hardy 的 Z(t)，即 ζ 函数在临界线上的取值，Z 为正时在线右侧、填橙色，为负时在线左侧、填灰色，和封面的橙与黑一样；它每穿过一次这条线，就是一个零点。前十个零点，留给这张专辑的十首曲子。打开右下角的“零点钟声”，经过零点时会听到它的音高，频率是零点高度乘以 16 Hz；也可以直接点卡片上的音高试听。",
+   "excerpt": "我暂时把它放在一边。",
    "coverAlt": "专辑封面：橙色底上，黑色条纹沿中间一条竖线左右对称排开，像虎皮；下方黑色条带上写着“临界线 The Critical Line”。",
    "coverCaption": "封面上的每一道黑条纹，都是 Z(t) 在相邻两个零点之间的一段负值，沿临界线左右镜像。"
   },
@@ -19,8 +19,8 @@ window.ALBUM = {
    "translation": "It is very probable that all the roots are real. One would of course wish for a rigorous proof of this; but after a few fleeting, futile attempts I have for the time being set the search for one aside.",
    "cite": "Bernhard Riemann, 1859",
    "gloss": "Riemann’s “roots” are those of his function ξ(t), with s = ½ + it. All t being real is the same as every zero of ζ lying on the critical line, where the real part is ½. The first zero, ½ + 14.134725…i, corresponds to the real root t = 14.134725…",
-   "how": "Scroll down to travel along the line. The black curve is Hardy’s Z(t), the value of ζ on the critical line, shaded orange where Z is positive (right of the line) and grey where it is negative (left), the orange and black of the cover; each time it crosses the line there is a zero. The first ten zeros belong to the ten tracks of this album. Turn on sound at the bottom right to hear each zero’s pitch as you pass it, 16 Hz times its height, or tap the pitch on any card.",
-   "howShort": "Scroll down to travel along the line. Turn on sound at the bottom right to hear each zero as you pass it.",
+   "how": "Scroll down to travel along the line. The black curve is Hardy’s Z(t), the value of ζ on the critical line, shaded orange where Z is positive (right of the line) and grey where it is negative (left), the orange and black of the cover; each time it crosses the line there is a zero. The first ten zeros belong to the ten tracks of this album. Turn on the zero bells at the bottom right to hear each zero’s pitch as you pass it, 16 Hz times its height, or tap the pitch on any card.",
+   "excerpt": "I for the present set the search for one aside.",
    "coverAlt": "Album cover: black stripes spread symmetrically from a vertical line on an orange field, like a tiger’s pelt; a black band below reads “临界线 The Critical Line”.",
    "coverCaption": "Each black stripe on the cover is a stretch where Z(t) is negative between two neighbouring zeros, mirrored about the critical line."
   }
