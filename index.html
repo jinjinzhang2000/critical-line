@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>临界线 The Critical Line</title>
+<meta name="description" content="临界线 The Critical Line · Princeton · 十二首曲子 · 一个猜想。前十个黎曼零点，十首曲子，挂在同一条线上。">
+<meta property="og:type" content="music.album">
+<meta property="og:title" content="临界线 · The Critical Line">
+<meta property="og:description" content="Princeton · 十二首 · 一个猜想。Twelve tracks, one conjecture: the first ten zeros of the Riemann zeta function.">
+<meta property="og:url" content="https://jinjinzhang2000.github.io/critical-line/">
+<meta property="og:image" content="https://jinjinzhang2000.github.io/critical-line/cover/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="cover/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="cover/cover.png">
+<meta name="theme-color" content="#EDF0F3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E131B" media="(prefers-color-scheme: dark)">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: on a wide page the critical line (Re s = 1/2) sits in the middle. Hardy's Z(t) swings
+   across it; each zero's card hangs on the side the curve enters after that crossing. Riemann opens
+   the line and the theorem closes it, both centered on it; after the theorem the line fades out
+   through the zeros that come next. Narrow screens stack every card to the right of the line. */
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#EDF0F3, #0E131B);
+  --ink: light-dark(#17202B, #E5E9EE);
+  --muted: light-dark(#5A6573, #8E99A8);
+  --rule: light-dark(#C6CED7, #2A3441);
+  --curve: light-dark(#17202B, #E5E9EE);
+  --pos: light-dark(rgba(231, 117, 0, .16), rgba(231, 117, 0, .17));   /* Z > 0: orange, as on the cover */
+  --neg: light-dark(rgba(23, 32, 43, .07), rgba(229, 233, 238, .06));  /* Z < 0: grey */
+  --zero: light-dark(#A85000, #E77500);   /* Princeton orange: deepened in light mode so small text reaches 4.5:1 */
+  --card: light-dark(rgba(237, 240, 243, .92), rgba(14, 19, 27, .90));
+  --cardline: light-dark(#D3D9E0, #252F3B);
+  /* the cover's own colours, the same in both modes */
+  --tiger: #E77500;
+  --pelt: #0B0B0C;
+  --paper: #F4EFE6;
+
+  /* one type scale: micro numbers, small labels, body, lead, title, display */
+  --fs-1: 11px;
+  --fs-2: 12.5px;
+  --fs-3: 14.5px;
+  --fs-4: 17px;
+  --fs-5: 24px;
+  --fs-6: 32px;
+
+  --serif: "Noto Serif SC", "Songti SC", "STSong", serif;
+  --latin: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --title: "Instrument Serif", "Noto Serif SC", "Songti SC", Georgia, serif;
+  --sans: -apple-system, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+::selection { background: var(--tiger); color: var(--pelt); }
+body {
+  border-top: 4px solid var(--tiger);
+  margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: var(--fs-3); line-height: 1.7;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 1180px; margin: 0 auto; }
+button { font: inherit; }
+:focus-visible { outline: 2px solid var(--zero); outline-offset: 2px; }
+
+/* shared: small caps-style label, and a disclosure with a +/− mark */
+.eyebrow { font: 500 12px/1.4 var(--sans); letter-spacing: .22em; text-transform: uppercase; color: var(--muted); margin: 0; }
+.more summary { cursor: pointer; list-style: none; display: inline-flex; gap: 6px; font: 500 var(--fs-2)/1.6 var(--sans); color: var(--muted); }
+.more summary::-webkit-details-marker { display: none; }
+.more summary::before { content: "+"; width: .8em; color: var(--zero); }
+.more[open] summary::before { content: "−"; }
+.more summary:hover { color: var(--ink); }
+.more p { margin: 10px 0 0; font-size: var(--fs-2); line-height: 1.75; color: var(--muted); }
+
+/* ---------- hero ---------- */
+.hero { padding-block: 88px 8px; display: grid; gap: 22px; justify-items: center; text-align: center; max-width: 680px; margin-inline: auto; }
+h1 { font-family: var(--serif); font-weight: 700; font-size: clamp(56px, 12vw, 112px); line-height: 1; margin: 0; letter-spacing: .04em; }
+h1 .sub { display: block; margin-top: 14px; color: var(--muted); }
+h1 .latin { font-family: var(--latin); font-style: italic; font-weight: 400; font-size: .36em; letter-spacing: 0; }
+h1.en { font-family: var(--latin); font-weight: 400; letter-spacing: 0; font-size: clamp(52px, 11vw, 104px); }
+h1 .zhsub { font-family: var(--serif); font-weight: 500; font-size: .3em; letter-spacing: .3em; }
+.formula { font: var(--fs-2) var(--mono); color: var(--zero); }
+/* masthead: the cover beside the title on wide screens, above it on narrow ones */
+.masthead { display: grid; gap: 28px; justify-items: center; width: 100%; }
+.mast-text { display: grid; gap: 22px; justify-items: center; }
+.cover { margin: 0; display: grid; gap: 10px; justify-items: center; width: min(240px, 64vw); }
+.cover a { display: block; width: 100%; line-height: 0; border-radius: 4px; overflow: hidden; box-shadow: 0 0 0 1px var(--cardline), 0 18px 40px -18px rgba(0, 0, 0, .45); }
+.cover img { width: 100%; height: auto; display: block; }
+.cover a:hover img { transform: scale(1.015); }
+.cover img { transition: transform .4s; }
+.cover figcaption { font-size: var(--fs-1); line-height: 1.6; color: var(--muted); max-width: 30ch; }
+@media (min-width: 820px) {
+  .hero { max-width: 900px; }
+  .masthead { grid-template-columns: 280px auto; justify-content: center; align-items: center; gap: 56px; text-align: left; }
+  .cover { width: 280px; }
+  .cover figcaption { text-align: left; max-width: none; justify-self: stretch; }
+  .mast-text { justify-items: start; }
+  .mast-text h1 { font-size: 104px; }
+  .mast-text h1.en { font-size: 84px; }
+  .hero > :not(.masthead) { max-width: 680px; }
+}
+@media (prefers-reduced-motion: reduce) { .cover img { transition: none; } }
+.epigraph { margin: 14px 0 0; display: grid; gap: 14px; max-width: 54ch; }
+.epigraph blockquote { margin: 0; display: grid; gap: 14px; }
+.epigraph p { margin: 0; }
+.epigraph .de { font: italic 18px/1.5 var(--latin); color: var(--muted); }
+.epigraph .tr { font: 500 var(--fs-4)/1.85 var(--serif); }
+:lang(en) .epigraph .tr { font: 19px/1.5 var(--latin); }
+.epigraph figcaption { font-size: var(--fs-2); color: var(--muted); letter-spacing: .04em; }
+.epigraph figcaption::before { content: "— "; }
+.how { margin: 6px 0 0; color: var(--muted); max-width: 46ch; }
+.gloss { max-width: 58ch; text-align: left; }
+.gloss summary { display: flex; justify-content: center; }
+
+/* ---------- tracklist ---------- */
+.tl { max-width: 780px; margin: 56px auto 0; display: grid; gap: 14px; }
+.tl .eyebrow { text-align: center; }
+.tracklist { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; grid-auto-flow: column; grid-template-rows: repeat(var(--rows, 6), auto); column-gap: 40px; }
+.tracklist li { border-bottom: 1px solid var(--rule); }
+.tracklist li:first-child, .tracklist li:nth-child(7) { border-top: 1px solid var(--rule); }
+.tracklist a { display: grid; grid-template-columns: 3.6em 1fr auto; gap: 10px; align-items: baseline; padding: 9px 6px; color: inherit; text-decoration: none; transition: background .2s; }
+.tracklist a:hover { background: rgba(231, 117, 0, .12); }
+.tracklist .n { font-size: var(--fs-2); font-weight: 600; letter-spacing: .06em; color: var(--zero); }
+.tracklist .ti { font: 500 var(--fs-4)/1.3 var(--title); }
+.tracklist .wh { font-size: var(--fs-2); color: var(--muted); text-align: right; }
+.tracklist a:hover .ti { color: var(--zero); }
+.tracklist .av { margin-left: .55em; font: var(--fs-2) var(--sans); color: var(--zero); }
+.player.full { border-color: var(--zero); }
+.player.full .ptext { color: var(--zero); letter-spacing: .04em; }
+.player.full .ptext b { color: inherit; }
+.tracklist .hidden .n, .tracklist .hidden .ti { color: var(--muted); }
+.tracklist .hidden .ti { font-style: italic; }
+@media (max-width: 640px) {
+  .tracklist { grid-template-columns: 1fr; grid-auto-flow: row; grid-template-rows: none; }
+  .tracklist li:nth-child(7) { border-top: 0; }
+}
+
+/* ---------- the line ---------- */
+.track { position: relative; margin-top: 88px; }
+.track > svg { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
+.track .axis { stroke: var(--ink); stroke-width: 1.5; }
+.track .curve { fill: none; stroke: var(--curve); stroke-width: 1.6; }
+.track .pos { fill: var(--pos); }
+.track .neg { fill: var(--neg); }
+.track .tick { stroke: var(--rule); stroke-width: 1; }
+.track .ticklabel { fill: var(--muted); font-family: var(--mono); font-size: var(--fs-1); }
+.track .leader { stroke: var(--zero); stroke-width: 1; stroke-dasharray: 2 4; }
+.track .zdot { fill: var(--bg); stroke: var(--zero); stroke-width: 2; }
+.track .zdot.later { stroke-width: 1.5; }
+.track .relabel { fill: var(--muted); font-family: var(--mono); font-size: var(--fs-1); }
+.track.balanced .ticklabel, .track.balanced .relabel { stroke: var(--bg); stroke-width: 4px; paint-order: stroke fill; }
+.track.balanced .card.side-left { box-shadow: inset -2px 0 0 var(--zero); }
+.track.balanced .card.side-right { box-shadow: inset 2px 0 0 var(--zero); }
+.cards { display: grid; gap: 28px; padding-left: 64px; }
+.track.placed .cards { display: block; padding: 0; }
+.track.placed .card { position: absolute; }
+
+/* ---------- card ---------- */
+.card {
+  box-sizing: border-box; background: var(--card); border: 1px solid var(--cardline); border-radius: 6px;
+  padding: 16px 20px 14px; display: grid; gap: 6px; min-width: 0;
+  backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px);
+}
+.card.side-center { background: var(--bg); }
+.zrow { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: var(--fs-2); color: var(--muted); line-height: 22px; }
+.zrow .num { color: var(--zero); font-weight: 600; letter-spacing: .08em; }
+.zrow .coord { font-family: var(--mono); font-size: var(--fs-1); }
+.pitch {
+  margin-left: auto; font: var(--fs-1)/1 var(--mono); color: var(--muted); background: transparent;
+  border: 1px solid var(--cardline); border-radius: 999px; padding: 5px 9px; cursor: pointer;
+}
+.pitch:hover, .pitch.on { border-color: var(--zero); color: var(--zero); }
+.card .title { margin: 2px 0 0; font: 500 var(--fs-5)/1.2 var(--title); text-wrap: balance; }
+.who { display: flex; flex-wrap: wrap; gap: 0 10px; align-items: baseline; }
+.who .name { font: italic var(--fs-4)/1.35 var(--latin); }
+.who .yrs { font-size: var(--fs-2); color: var(--muted); }
+.lemma { margin: 6px 0 0; font: 700 16px/1.55 var(--serif); text-wrap: balance; }
+.lemma .lbl { font: 500 var(--fs-2) var(--sans); letter-spacing: .04em; color: var(--zero); margin-right: .6em; }
+.qed { font: var(--fs-5) var(--latin); color: var(--zero); margin-left: .25em; }
+.story { margin: 0; }
+.story em { font-family: var(--latin); font-size: 1.1em; }
+.music { margin: 0; position: relative; padding-left: 1.5em; font-size: var(--fs-2); color: var(--muted); }
+.music::before { content: "♫"; position: absolute; left: 0; color: var(--zero); }
+.track .card.kind-theorem {
+  --bg: var(--tiger); --ink: var(--pelt); --muted: #2B1A08; --zero: var(--pelt);
+  --cardline: rgba(11, 11, 12, .28); --rule: rgba(11, 11, 12, .3);
+  background: var(--tiger); color: var(--pelt); border-color: var(--pelt);
+  box-shadow: 0 22px 50px -22px rgba(0, 0, 0, .55);
+}
+.card.kind-theorem ::selection { background: var(--pelt); color: var(--tiger); }
+.card.kind-theorem .title { font-size: var(--fs-6); }
+
+.tabs { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; margin-top: 6px; padding-top: 8px; border-top: 1px solid var(--cardline); }
+.tab { display: inline-flex; gap: 5px; padding: 2px 0; background: none; border: 0; cursor: pointer; font: 500 var(--fs-2)/1.6 var(--sans); color: var(--muted); }
+.tab::before { content: "+"; width: .8em; color: var(--zero); }
+.tab[aria-expanded="true"] { color: var(--ink); }
+.tab[aria-expanded="true"]::before { content: "−"; }
+.tab:hover { color: var(--ink); }
+.prod-only { display: none !important; }
+.prod .prod-only { display: inline-flex !important; }
+.tag { margin-left: auto; font-size: var(--fs-1); line-height: 1; padding: 4px 8px; border-radius: 999px; border: 1px solid var(--cardline); color: var(--muted); white-space: nowrap; }
+.tag.direct { background: var(--zero); border-color: var(--zero); color: var(--bg); }
+.tag.indirect { border-color: var(--zero); color: var(--zero); }
+.panel { padding: 6px 0 2px; }
+.panel[hidden] { display: none; }
+
+.panel dl { display: grid; grid-template-columns: max-content 1fr; gap: 8px 14px; margin: 0; }
+.panel dt { font-size: var(--fs-2); color: var(--muted); padding-top: 1px; }
+.panel dd { margin: 0; min-width: 0; line-height: 1.65; }
+@media (max-width: 480px) { .panel dl { grid-template-columns: 1fr; gap: 2px; } .panel dd { margin-bottom: 8px; } }
+.lyr { display: grid; gap: 14px; padding-left: 14px; border-left: 1px solid var(--cardline); }
+.st { display: grid; gap: 4px; }
+.sl { font-size: var(--fs-2); color: var(--zero); letter-spacing: .04em; }
+.st .en { margin: 0; font: var(--fs-4)/1.45 var(--latin); }
+.st .en .resp { color: var(--muted); font-style: italic; }
+.st .zh { margin: 0; font-size: var(--fs-2); color: var(--muted); }
+.lnote { margin: 0; font-size: var(--fs-2); color: var(--muted); }
+.sbody { display: grid; gap: 10px; }
+.snote { margin: 0; font-size: var(--fs-2); color: var(--muted); }
+.snote b { color: var(--ink); font-weight: 500; }
+.pblock { border: 1px solid var(--cardline); border-radius: 4px; min-width: 0; }
+.phead { display: flex; justify-content: space-between; align-items: center; padding: 6px 8px 6px 10px; border-bottom: 1px solid var(--cardline); font-size: var(--fs-2); color: var(--muted); }
+.pblock pre { margin: 0; padding: 10px; font: var(--fs-2)/1.6 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; max-height: 320px; overflow-y: auto; }
+
+/* pills: copy, chapters, HUD */
+.copy, .chap, .hud button, .prodtoggle {
+  font: var(--fs-2)/1 var(--sans); color: var(--ink); background: transparent; border: 1px solid var(--cardline);
+  border-radius: 999px; padding: 6px 11px; cursor: pointer;
+}
+.copy:hover, .copy.done, .chap:hover, .prodtoggle:hover { border-color: var(--zero); color: var(--zero); }
+
+/* ---------- player ---------- */
+.player { display: grid; gap: 10px; margin-top: 8px; padding: 12px 14px; border: 1px solid var(--cardline); border-radius: 6px; }
+.ptext { margin: 0; font-size: var(--fs-2); color: var(--muted); }
+.ptext b { color: var(--ink); font-weight: 600; }
+.pctl { display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; }
+.play {
+  width: 34px; height: 34px; padding: 0; border-radius: 50%; border: 1px solid var(--zero); background: transparent;
+  color: var(--zero); display: grid; place-items: center; cursor: pointer;
+}
+.play svg { width: 12px; height: 12px; fill: currentColor; }
+.play[aria-pressed="true"] { background: var(--zero); color: var(--bg); }
+.bar { position: relative; height: 24px; cursor: pointer; touch-action: none; }
+.bar::before, .bar .fill { content: ""; position: absolute; left: 0; top: 50%; height: 2px; margin-top: -1px; border-radius: 1px; }
+.bar::before { right: 0; background: var(--rule); }
+.bar .fill { width: 0; background: var(--zero); }
+.bar .mark { position: absolute; top: 50%; width: 1px; height: 10px; margin-top: -5px; background: var(--muted); }
+.bar .knob { position: absolute; left: 0; top: 50%; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: var(--zero); }
+.time { font: var(--fs-1) var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.chaps { display: flex; flex-wrap: wrap; gap: 6px; }
+.chap { display: inline-flex; gap: 6px; align-items: center; }
+.chap span { font: var(--fs-1) var(--mono); color: var(--zero); }
+.chap.now { border-color: var(--zero); background: var(--zero); color: var(--bg); }
+.chap.now span { color: var(--bg); }
+
+/* ---------- end, then silence, then the hidden track ---------- */
+.end {
+  --ink: var(--paper); --muted: rgba(244, 239, 230, .68); --zero: var(--tiger); --cardline: rgba(244, 239, 230, .22);
+  margin-top: 32px; padding-block: 72px 64px; display: grid; gap: 18px; justify-items: center; text-align: center;
+  max-width: 600px; margin-inline: auto; color: var(--ink);
+  background: var(--pelt); box-shadow: 0 0 0 100vmax var(--pelt); clip-path: inset(0 -100vmax);
+  border-top: 0;
+}
+.end p { margin: 0; }
+.end .last { font: 700 30px/1.45 var(--serif); color: var(--tiger); }
+:lang(en) .end .last { font: 38px/1.25 var(--latin); }
+.end .thanks { color: var(--muted); }
+.end .prodtoggle { color: var(--ink); }
+.end .method { text-align: left; max-width: 58ch; }
+.end .method summary { display: flex; justify-content: center; }
+.silence { height: 75vh; }
+.hidden-track { display: grid; justify-items: center; gap: 16px; padding-bottom: 140px; }
+.hidden-track .card { width: min(460px, 100%); border-style: dashed; border-color: var(--zero); }
+
+/* ---------- rail: where you are among the tracks ---------- */
+.rail { position: fixed; z-index: 4; left: max(20px, env(safe-area-inset-left, 0px)); top: 50%; transform: translateY(-50%); display: none; opacity: 0; pointer-events: none; transition: opacity .3s; }
+@media (min-width: 1360px) { .rail { display: block; } }
+.rail.on { opacity: 1; pointer-events: auto; }
+.rail ol { list-style: none; margin: 0; padding: 0 0 0 16px; border-left: 1px solid var(--rule); display: grid; gap: 1px; }
+.rail a { position: relative; display: block; padding-left: 4px; font: 500 var(--fs-2)/1.9 var(--sans); color: var(--muted); text-decoration: none; }
+.rail a::before { content: ""; position: absolute; left: -20.5px; top: 50%; width: 7px; height: 7px; margin-top: -4.5px; border-radius: 50%; background: var(--bg); border: 1px solid var(--rule); }
+.rail a:hover { color: var(--ink); }
+.rail a.now { color: var(--zero); }
+.rail a.now::before { background: var(--zero); border-color: var(--zero); }
+@media (prefers-reduced-motion: reduce) { .rail { transition: none; } }
+
+/* ---------- live readout ---------- */
+.bead { position: fixed; top: 50%; width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px; border-radius: 50%;
+  background: var(--zero); box-shadow: 0 0 0 4px var(--bg); pointer-events: none; z-index: 4; }
+.hud {
+  position: fixed; z-index: 5; left: 0; right: 0; bottom: 0;
+  padding: 10px max(16px, env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  background: linear-gradient(to top, var(--bg) 55%, transparent); pointer-events: none;
+}
+.read { font: var(--fs-2) var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+.read b { color: var(--ink); font-weight: 500; }
+.hudbtns { display: flex; gap: 8px; pointer-events: auto; }
+.hud button { background: var(--card); padding: 9px 13px; }
+.hud button[aria-pressed="true"] { background: var(--tiger); border-color: var(--tiger); color: var(--pelt); }
+noscript p { max-width: 40ch; margin: 120px auto; text-align: center; color: var(--muted); }
+</style>
+<script src="content.js"></script>
+</head>
+<body>
+<div class="wrap" id="wrap"></div>
+<noscript><p>这个页面需要 JavaScript。This page needs JavaScript.</p></noscript>
+<nav class="rail" id="rail"></nav>
+<div class="bead" id="bead" hidden></div>
+<div class="hud">
+  <div class="read" id="read"></div>
+  <div class="hudbtns"><button id="lang" type="button" lang="en" aria-label="Switch to English">EN</button><button id="sound" type="button" aria-pressed="false">声音 · 关</button></div>
+</div>
+
+<script>
+const ZD = {"dt":0.05,"z":[-1.4604,-1.4536,-1.4338,-1.4027,-1.3628,-1.3165,-1.2665,-1.2149,-1.1635,-1.1133,-1.0653,-1.02,-0.9776,-0.9381,-0.9016,-0.8679,-0.8369,-0.8085,-0.7823,-0.7583,-0.7363,-0.7161,-0.6976,-0.6806,-0.6651,-0.6508,-0.6377,-0.6258,-0.6148,-0.6047,-0.5956,-0.5872,-0.5795,-0.5726,-0.5663,-0.5605,-0.5554,-0.5507,-0.5466,-0.5429,-0.5396,-0.5368,-0.5343,-0.5322,-0.5305,-0.529,-0.5279,-0.5271,-0.5266,-0.5263,-0.5263,-0.5265,-0.527,-0.5277,-0.5287,-0.5298,-0.5312,-0.5327,-0.5345,-0.5364,-0.5385,-0.5408,-0.5433,-0.546,-0.5488,-0.5517,-0.5549,-0.5581,-0.5616,-0.5652,-0.5689,-0.5727,-0.5767,-0.5809,-0.5852,-0.5896,-0.5941,-0.5988,-0.6036,-0.6085,-0.6136,-0.6188,-0.6241,-0.6295,-0.635,-0.6407,-0.6465,-0.6523,-0.6583,-0.6645,-0.6707,-0.677,-0.6835,-0.69,-0.6967,-0.7035,-0.7103,-0.7173,-0.7244,-0.7316,-0.7389,-0.7462,-0.7537,-0.7613,-0.769,-0.7768,-0.7846,-0.7926,-0.8006,-0.8088,-0.817,-0.8253,-0.8337,-0.8422,-0.8507,-0.8594,-0.8681,-0.8769,-0.8857,-0.8947,-0.9037,-0.9128,-0.9219,-0.9312,-0.9405,-0.9498,-0.9592,-0.9687,-0.9782,-0.9877,-0.9973,-1.007,-1.0167,-1.0265,-1.0362,-1.0461,-1.0559,-1.0658,-1.0757,-1.0856,-1.0956,-1.1055,-1.1155,-1.1255,-1.1355,-1.1455,-1.1555,-1.1655,-1.1754,-1.1854,-1.1954,-1.2053,-1.2152,-1.225,-1.2349,-1.2446,-1.2544,-1.2641,-1.2737,-1.2833,-1.2928,-1.3022,-1.3116,-1.3208,-1.33,-1.3391,-1.3481,-1.357,-1.3658,-1.3744,-1.383,-1.3914,-1.3997,-1.4078,-1.4158,-1.4237,-1.4313,-1.4388,-1.4462,-1.4533,-1.4603,-1.4671,-1.4736,-1.48,-1.4861,-1.4921,-1.4978,-1.5032,-1.5084,-1.5134,-1.5181,-1.5225,-1.5267,-1.5306,-1.5342,-1.5375,-1.5404,-1.5431,-1.5455,-1.5475,-1.5492,-1.5505,-1.5515,-1.5522,-1.5525,-1.5524,-1.5519,-1.551,-1.5498,-1.5481,-1.546,-1.5435,-1.5406,-1.5372,-1.5335,-1.5292,-1.5245,-1.5194,-1.5137,-1.5077,-1.5011,-1.494,-1.4865,-1.4784,-1.4698,-1.4608,-1.4512,-1.4411,-1.4304,-1.4193,-1.4075,-1.3953,-1.3825,-1.3691,-1.3552,-1.3408,-1.3257,-1.3101,-1.294,-1.2772,-1.2599,-1.242,-1.2235,-1.2044,-1.1848,-1.1646,-1.1438,-1.1224,-1.1004,-1.0778,-1.0546,-1.0309,-1.0066,-0.9816,-0.9561,-0.9301,-0.9034,-0.8762,-0.8484,-0.8201,-0.7911,-0.7617,-0.7317,-0.7011,-0.67,-0.6383,-0.6062,-0.5735,-0.5403,-0.5066,-0.4724,-0.4377,-0.4026,-0.367,-0.3309,-0.2944,-0.2575,-0.2201,-0.1823,-0.1442,-0.1056,-0.0667,-0.0275,0.0121,0.052,0.0923,0.1328,0.1736,0.2146,0.2559,0.2974,0.339,0.3809,0.4229,0.4651,0.5074,0.5498,0.5923,0.6348,0.6774,0.7199,0.7625,0.805,0.8475,0.8899,0.9322,0.9743,1.0164,1.0582,1.0998,1.1412,1.1823,1.2232,1.2637,1.3039,1.3437,1.3832,1.4222,1.4608,1.4989,1.5365,1.5736,1.6102,1.6461,1.6815,1.7162,1.7503,1.7836,1.8163,1.8482,1.8794,1.9097,1.9392,1.9679,1.9957,2.0226,2.0486,2.0736,2.0976,2.1207,2.1427,2.1637,2.1836,2.2024,2.2201,2.2367,2.2521,2.2664,2.2794,2.2912,2.3018,2.3112,2.3193,2.3261,2.3316,2.3358,2.3387,2.3403,2.3405,2.3393,2.3368,2.3329,2.3276,2.321,2.3129,2.3035,2.2926,2.2804,2.2667,2.2516,2.2352,2.2173,2.198,2.1774,2.1554,2.1319,2.1072,2.081,2.0535,2.0247,1.9946,1.9631,1.9304,1.8964,1.8612,1.8247,1.787,1.7481,1.7081,1.6669,1.6246,1.5813,1.5369,1.4915,1.445,1.3977,1.3494,1.3002,1.2502,1.1994,1.1478,1.0955,1.0425,0.9889,0.9347,0.8799,0.8246,0.7689,0.7127,0.6562,0.5993,0.5422,0.4849,0.4274,0.3698,0.3122,0.2546,0.197,0.1395,0.0822,0.0251,-0.0317,-0.0882,-0.1443,-0.2,-0.2551,-0.3097,-0.3637,-0.417,-0.4696,-0.5214,-0.5724,-0.6224,-0.6715,-0.7196,-0.7666,-0.8125,-0.8573,-0.9008,-0.943,-0.9839,-1.0234,-1.0615,-1.0982,-1.1333,-1.1668,-1.1987,-1.229,-1.2576,-1.2844,-1.3094,-1.3327,-1.3541,-1.3735,-1.3911,-1.4067,-1.4204,-1.432,-1.4416,-1.4492,-1.4546,-1.458,-1.4593,-1.4584,-1.4554,-1.4502,-1.4429,-1.4334,-1.4218,-1.408,-1.392,-1.3738,-1.3535,-1.3311,-1.3065,-1.2798,-1.251,-1.2201,-1.1871,-1.1521,-1.1151,-1.0761,-1.0351,-0.9923,-0.9475,-0.9009,-0.8525,-0.8024,-0.7505,-0.697,-0.6419,-0.5852,-0.527,-0.4674,-0.4063,-0.344,-0.2804,-0.2156,-0.1497,-0.0828,-0.0149,0.054,0.1236,0.194,0.2651,0.3368,0.409,0.4816,0.5546,0.6279,0.7013,0.7748,0.8483,0.9218,0.9951,1.0681,1.1407,1.213,1.2847,1.3558,1.4262,1.4959,1.5646,1.6324,1.6991,1.7647,1.8291,1.8922,1.9539,2.0142,2.0729,2.1299,2.1853,2.2389,2.2906,2.3405,2.3883,2.4341,2.4778,2.5193,2.5585,2.5955,2.6301,2.6623,2.6921,2.7193,2.7441,2.7662,2.7858,2.8027,2.8169,2.8285,2.8373,2.8434,2.8468,2.8474,2.8452,2.8403,2.8326,2.8221,2.8089,2.793,2.7744,2.753,2.729,2.7023,2.673,2.6412,2.6068,2.5699,2.5306,2.4889,2.4449,2.3986,2.3501,2.2995,2.2468,2.1921,2.1354,2.077,2.0167,1.9549,1.8914,1.8265,1.7601,1.6925,1.6237,1.5538,1.4829,1.4111,1.3386,1.2654,1.1917,1.1175,1.043,0.9684,0.8936,0.8189,0.7443,0.67,0.596,0.5226,0.4498,0.3777,0.3065,0.2363,0.1672,0.0992,0.0326,-0.0326,-0.0962,-0.1582,-0.2185,-0.2769,-0.3333,-0.3877,-0.44,-0.49,-0.5376,-0.5829,-0.6256,-0.6658,-0.7033,-0.7381,-0.7702,-0.7993,-0.8256,-0.8489,-0.8692,-0.8864,-0.9005,-0.9115,-0.9194,-0.924,-0.9255,-0.9238,-0.9188,-0.9106,-0.8992,-0.8846,-0.8668,-0.8458,-0.8217,-0.7944,-0.7641,-0.7307,-0.6943,-0.6549,-0.6127,-0.5676,-0.5198,-0.4694,-0.4163,-0.3606,-0.3026,-0.2422,-0.1796,-0.1148,-0.048,0.0207,0.0913,0.1635,0.2373,0.3125,0.3891,0.4668,0.5456,0.6253,0.7058,0.7869,0.8685,0.9504,1.0326,1.1148,1.1968,1.2787,1.3601,1.441,1.5212,1.6006,1.6789,1.7561,1.8321,1.9066,1.9795,2.0507,2.12,2.1874,2.2526,2.3156,2.3762,2.4343,2.4898,2.5426,2.5925,2.6394,2.6833,2.724,2.7615,2.7957,2.8265,2.8538,2.8775,2.8976,2.9141,2.9268,2.9358,2.941,2.9424,2.9399,2.9335,2.9233,2.9092,2.8912,2.8694,2.8438,2.8143,2.7811,2.7441,2.7035,2.6592,2.6113,2.56,2.5052,2.4471,2.3858,2.3213,2.2537,2.1832,2.1099,2.0338,1.9552,1.8741,1.7907,1.7051,1.6175,1.528,1.4367,1.3439,1.2497,1.1542,1.0577,0.9602,0.8619,0.7631,0.6639,0.5645,0.4651,0.3657,0.2667,0.1682,0.0703,-0.0267,-0.1227,-0.2176,-0.311,-0.403,-0.4932,-0.5816,-0.668,-0.7522,-0.8341,-0.9135,-0.9903,-1.0644,-1.1355,-1.2037,-1.2687,-1.3305,-1.389,-1.444,-1.4954,-1.5432,-1.5873,-1.6276,-1.6641,-1.6966,-1.7252,-1.7498,-1.7704,-1.787,-1.7994,-1.8078,-1.8122,-1.8125,-1.8087,-1.801,-1.7893,-1.7736,-1.7541,-1.7309,-1.7038,-1.6732,-1.6389,-1.6013,-1.5602,-1.5159,-1.4685,-1.4181,-1.3649,-1.3089,-1.2503,-1.1893,-1.1261,-1.0607,-0.9935,-0.9244,-0.8538,-0.7819,-0.7087,-0.6345,-0.5594,-0.4838,-0.4077,-0.3314,-0.2551,-0.1789,-0.1032,-0.028,0.0465,0.1199,0.1921,0.263,0.3323,0.3999,0.4655,0.5289,0.5901,0.6487,0.7047,0.7579,0.8081,0.8551,0.8989,0.9392,0.976,1.0091,1.0384,1.0638,1.0852,1.1025,1.1156,1.1244,1.129,1.1292,1.1249,1.1162,1.1031,1.0855,1.0634,1.0368,1.0057,0.9702,0.9304,0.8862,0.8377,0.785,0.7282,0.6674,0.6026,0.534,0.4616,0.3857,0.3064,0.2238,0.138,0.0492,-0.0423,-0.1365,-0.2331,-0.332,-0.4329,-0.5357,-0.6401,-0.746,-0.853,-0.9611,-1.0699,-1.1792,-1.2888,-1.3985,-1.5081,-1.6172,-1.7257,-1.8333,-1.9399,-2.0451,-2.1487,-2.2505,-2.3504,-2.448,-2.5431,-2.6356,-2.7252,-2.8118,-2.8951,-2.9749,-3.0511,-3.1235,-3.192,-3.2563,-3.3163,-3.372,-3.4231,-3.4696,-3.5113,-3.5482,-3.5801,-3.607,-3.6288,-3.6456,-3.6571,-3.6635,-3.6646,-3.6606,-3.6513,-3.6369,-3.6173,-3.5927,-3.563,-3.5283,-3.4887,-3.4443,-3.3953,-3.3416,-3.2836,-3.2212,-3.1546,-3.084,-3.0096,-2.9316,-2.8501,-2.7653,-2.6774,-2.5866,-2.4932,-2.3974,-2.2994,-2.1994,-2.0977,-1.9946,-1.8902,-1.7848,-1.6787,-1.5721,-1.4654,-1.3586,-1.2522,-1.1463,-1.0413,-0.9372,-0.8346,-0.7334,-0.6341,-0.5368,-0.4417,-0.3492,-0.2593,-0.1724,-0.0886,-0.0081,0.0689,0.1422,0.2116,0.2771,0.3384,0.3954,0.448,0.496,0.5395,0.5782,0.6122,0.6413,0.6655,0.6848,0.6991,0.7085,0.713,0.7125,0.7071,0.6968,0.6818,0.6621,0.6377,0.6089,0.5756,0.538,0.4963,0.4505,0.401,0.3478,0.2911,0.2311,0.1681,0.1021,0.0336,-0.0374,-0.1106,-0.1857,-0.2625,-0.3407,-0.4201,-0.5004,-0.5814,-0.6627,-0.7441,-0.8253,-0.9061,-0.9861,-1.0651,-1.1429,-1.2191,-1.2935,-1.3659,-1.4359,-1.5034,-1.568,-1.6296,-1.6879,-1.7427,-1.7937,-1.8409,-1.8839,-1.9226,-1.9569,-1.9866,-2.0114,-2.0314,-2.0464,-2.0562,-2.0608,-2.0601,-2.0541,-2.0426,-2.0257,-2.0034,-1.9756,-1.9423,-1.9037,-1.8597,-1.8103,-1.7557,-1.696,-1.6313,-1.5616,-1.4871,-1.408,-1.3245,-1.2366,-1.1446,-1.0488,-0.9492,-0.8462,-0.74,-0.6307,-0.5188,-0.4044,-0.2878,-0.1693,-0.0492,0.0722,0.1947,0.3178,0.4414,0.5651,0.6886,0.8115,0.9336,1.0546,1.1741,1.2918,1.4075,1.5208,1.6315,1.7391,1.8436,1.9445,2.0417,2.1348,2.2237,2.308,2.3876,2.4623,2.5318,2.5959,2.6546,2.7076,2.7547,2.796,2.8312,2.8602,2.883,2.8995,2.9097,2.9135,2.9109,2.902,2.8867,2.8651,2.8373,2.8033,2.7632,2.7171,2.6652,2.6076,2.5444,2.4759,2.4022,2.3235,2.24,2.1519,2.0596,1.9632,1.8631,1.7594,1.6525,1.5426,1.4301,1.3153,1.1985,1.08,0.9601,0.8392,0.7175,0.5955,0.4734,0.3516,0.2304,0.1101,-0.0089,-0.1263,-0.2419,-0.3552,-0.4661,-0.5742,-0.6792,-0.7809,-0.879,-0.9732,-1.0634,-1.1493,-1.2306,-1.3072,-1.379,-1.4457,-1.5071,-1.5633,-1.614,-1.6591,-1.6987,-1.7325,-1.7606,-1.783,-1.7996,-1.8105,-1.8156,-1.8151,-1.809,-1.7974,-1.7804,-1.7581,-1.7307,-1.6983,-1.6611,-1.6193,-1.573,-1.5226,-1.4682,-1.4101,-1.3485,-1.2838,-1.2161,-1.1458,-1.0733,-0.9987,-0.9224,-0.8448,-0.7661,-0.6867,-0.607,-0.5272,-0.4477,-0.3689,-0.291,-0.2145,-0.1395,-0.0666,0.0041,0.0722,0.1374,0.1994,0.2579,0.3127,0.3634,0.4099,0.4519,0.4891,0.5215,0.5486,0.5705,0.587,0.5978,0.6029,0.6021,0.5955,0.5829,0.5643,0.5396,0.5089,0.4721,0.4294,0.3807,0.3261,0.2658,0.1998,0.1284,0.0515,-0.0305,-0.1175,-0.2093,-0.3056,-0.4062,-0.5109,-0.6193,-0.7312,-0.8463,-0.9643,-1.0848,-1.2075,-1.332,-1.4581,-1.5853,-1.7132,-1.8415,-1.9699,-2.0979,-2.2251,-2.3513,-2.4759,-2.5987,-2.7191],"zeros":[14.134725,21.02204,25.010858,30.424876,32.935062,37.586178,40.918719,43.327073,48.005151,49.773832,52.970321,56.446248,59.347044,60.831779]};
+const Z = ZD.z, DT = ZD.dt, TEND = (Z.length - 1) * DT;
+const ALL_ZEROS = ZD.zeros.filter(g => g < TEND);
+const ZEROS = ALL_ZEROS.slice(0, 10);      // the album's ten
+const Z_PEAK = Math.max(...Z.map(Math.abs));
+const zAt = t => {
+  if (t <= 0) return Z[0];
+  if (t >= TEND) return Z[Z.length - 1];
+  const i = Math.floor(t / DT), f = t / DT - i;
+  return Z[i] * (1 - f) + Z[i + 1] * f;
+};
+const A = window.ALBUM;
+const MAIN = A.tracks.filter(t => t.kind !== 'hidden');
+const HIDDEN = A.tracks.find(t => t.kind === 'hidden');
+
+const STR = {
+  zh: { start: '向下滚动，沿临界线前进', after: '线还在继续', on: '声音 · 开', off: '声音 · 关', na: '声音不可用',
+        copy: '复制', copied: '已复制', selected: '已选中，请手动复制', pitch: hz => `播放这个零点的钟声，${hz} 赫兹`,
+        facts: '背景', suno: 'Suno 提示词', listen: '完整曲目', available: '可收听', tracklist: '曲目', readHow: '怎么读这张图', method: '关于这张图',
+        prodOff: '显示 Suno 提示词（制作用）', prodOn: '隐藏 Suno 提示词', play: '播放', pause: '暂停', seek: '播放进度',
+        trackLabel: '临界线上的零点与曲目', hiddenLabel: '隐藏曲目', rail: '曲目导航',
+        title: '临界线 The Critical Line', html: 'zh-CN', other: 'EN', otherLabel: 'Switch to English', otherLang: 'en' },
+  en: { start: 'Scroll down to travel along the critical line', after: 'The line goes on', on: 'Sound · on', off: 'Sound · off', na: 'Sound unavailable',
+        copy: 'Copy', copied: 'Copied', selected: 'Selected, copy it by hand', pitch: hz => `Ring this zero's bell, ${hz} hertz`,
+        facts: 'Background', suno: 'Suno prompts', listen: 'Full track', available: 'Ready to play', tracklist: 'Tracks', readHow: 'How to read the line', method: 'About this page',
+        prodOff: 'Show Suno prompts (for production)', prodOn: 'Hide Suno prompts', play: 'Play', pause: 'Pause', seek: 'Playback position',
+        trackLabel: 'Zeros and tracks on the critical line', hiddenLabel: 'Hidden track', rail: 'Track navigation',
+        title: 'The Critical Line', html: 'en', other: '中文', otherLabel: '切换到中文', otherLang: 'zh' }
+};
+const ICON = {
+  play: '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.5v9l7.5-4.5z"/></svg>',
+  pause: '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 1.5h2.6v9H2.5zM6.9 1.5h2.6v9H6.9z"/></svg>'
+};
+
+let lang = 'zh';
+let prod = false;
+try { prod = localStorage.getItem('critical-line-prod') === '1'; } catch (e) {}
+const openPanels = new Map();   // card id -> open panel, kept across language switches
+const wrap = document.getElementById('wrap');
+const rail = document.getElementById('rail');
+const bead = document.getElementById('bead');
+const read = document.getElementById('read');
+const btn = document.getElementById('sound');
+const langBtn = document.getElementById('lang');
+let track, svg, cards, G = null, lastT = null;
+
+// ---------- rendering from content.js ----------
+// Fields shaped {zh, en} hold trusted HTML written for this page; plain strings are escaped.
+const L = v => v == null ? '' : typeof v === 'string' ? v : (v[lang] ?? v.zh);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const fmt = s => { const r = Math.round(s); return `${Math.floor(r / 60)}:${String(r % 60).padStart(2, '0')}`; };
+
+function heroHTML() {
+  const H = A.hero[lang], S = STR[lang];
+  const h1 = lang === 'zh'
+    ? '<h1>临界线<span class="sub latin" lang="en">The Critical Line</span></h1>'
+    : '<h1 class="en">The Critical Line<span class="sub zhsub" lang="zh-CN">临界线</span></h1>';
+  return `<header class="hero">
+    <div class="masthead">
+      <figure class="cover"><a href="cover/cover.png" target="_blank" rel="noopener"><img src="cover/cover.png" width="1000" height="1000" alt="${esc(H.coverAlt)}"></a><figcaption>${H.coverCaption}</figcaption></figure>
+      <div class="mast-text"><p class="eyebrow">${esc(H.eyebrow)}</p>${h1}
+        <div class="formula">ζ(s) = 0 &nbsp;⇒&nbsp; Re(s) = ½</div></div>
+    </div>
+    <figure class="epigraph"><blockquote><p class="de" lang="de">${esc(H.german)}</p><p class="tr">${esc(H.translation)}</p></blockquote><figcaption>${esc(H.cite)}</figcaption></figure>
+    <p class="how">${H.howShort}</p>
+    <details class="more gloss"><summary>${S.readHow}</summary><p>${H.how}</p><p>${H.gloss}</p></details>
+  </header>`;
+}
+
+function listHTML() {
+  const S = STR[lang];
+  const rows = A.tracks.map(t => `<li class="${t.kind}"><a href="#tr-${t.id}" data-go="${t.id}"><span class="n">${L(t.num)}</span><span class="ti">${L(t.title)}${t.audio ? `<span class="av" title="${S.available}" aria-label="${S.available}">♪</span>` : ''}</span><span class="wh">${esc(L(t.short))}</span></a></li>`);
+  return `<nav class="tl" aria-label="${S.tracklist}"><h2 class="eyebrow">${S.tracklist}</h2>
+    <ol class="tracklist" style="--rows:${Math.ceil(rows.length / 2)}">${rows.join('')}</ol></nav>`;
+}
+
+function playerHTML(p) {
+  const S = STR[lang];
+  const head = p.text ? `<b>${p.text[lang].title}</b> · ${p.text[lang].body}` : `<b>${p.label}</b>`;
+  const chaps = p.chapters
+    ? `<div class="chaps">${p.chapters.map(c => `<button class="chap" type="button" data-at="${c.at}"><span>${fmt(c.at)}</span>${L(c.label)}</button>`).join('')}</div>`
+    : '';
+  return `<div class="player${p.text ? '' : ' full'}"><p class="ptext">${head}</p>
+    <div class="pctl"><button class="play" type="button" aria-label="${S.play}" aria-pressed="false">${ICON.play}</button>
+      <div class="bar" role="slider" tabindex="0" aria-label="${S.seek}" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0" aria-valuetext="0:00"><div class="fill"></div><div class="knob"></div></div>
+      <span class="time">0:00</span></div>${chaps}
+    <audio preload="metadata" src="${p.src}"></audio></div>`;
+}
+
+function cardHTML(t) {
+  const S = STR[lang];
+  const zero = t.t != null ? ZEROS.find(g => Math.abs(g - t.t) < 1e-3) : undefined;
+  const hz = zero ? (16 * zero).toFixed(1) : null;
+  const panels = [];
+  if (t.facts) panels.push({ key: 'facts', label: S.facts,
+    html: `<dl>${t.facts.map(f => `<dt>${L(f.label)}</dt><dd>${L(f.text)}</dd>`).join('')}</dl>` });
+  if (t.lyrics) panels.push({ key: 'lyrics', label: L(t.lyrics.label), html: `<div class="lyr">${L(t.lyrics.html)}</div>` });
+  if (t.suno) panels.push({ key: 'suno', label: S.suno, prod: true,
+    html: `<div class="sbody">${t.suno.notes[lang].map(n => `<p class="snote">${n}</p>`).join('')}${t.suno.blocks.map(b =>
+      `<div class="pblock"><div class="phead"><span>${b.label}</span><button class="copy" type="button">${S.copy}</button></div><pre>${esc(b.text)}</pre></div>`).join('')}</div>` });
+  const open = openPanels.get(t.id);
+  const tabs = panels.map(p => `<button class="tab${p.prod ? ' prod-only' : ''}" type="button" data-panel="${p.key}" aria-expanded="${open === p.key}" aria-controls="p-${t.id}-${p.key}">${p.label}</button>`).join('');
+  const bodies = panels.map(p => `<div class="panel panel-${p.key}" id="p-${t.id}-${p.key}"${open === p.key ? '' : ' hidden'}>${p.html}</div>`).join('');
+  const tag = t.link ? `<span class="tag ${t.link.level}">${L(t.link)}</span>` : '';
+  return `<article class="card kind-${t.kind}" id="tr-${t.id}" data-id="${t.id}"${t.t != null ? ` data-t="${t.t}"` : ''} aria-labelledby="h-${t.id}">
+    <div class="zrow"><span class="num">${L(t.num)}</span><span class="coord">${L(t.coord)}</span>${hz
+      ? `<button class="pitch" type="button" data-hz="${hz}"${t.bell ? ` data-bell="${t.bell}"` : ''} aria-label="${S.pitch(hz)}">♪ ${hz} Hz</button>` : ''}</div>
+    <h2 class="title" id="h-${t.id}">${L(t.title)}</h2>
+    <div class="who"><span class="name">${esc(L(t.who))}</span>${t.years ? `<span class="yrs">${L(t.years)}</span>` : ''}</div>
+    <p class="lemma">${t.lemmaLabel ? `<span class="lbl">${L(t.lemmaLabel)}</span>` : ''}${L(t.lemma)}${t.kind === 'theorem' ? '<span class="qed">∎</span>' : ''}</p>
+    <p class="story">${L(t.story)}</p>
+    ${t.music ? `<p class="music">${L(t.music)}</p>` : ''}
+    ${t.audio ? playerHTML({ src: t.audio, label: S.listen }) : ''}
+    ${t.player ? playerHTML(t.player) : ''}
+    ${panels.length ? `<div class="tabs">${tabs}${tag}</div>${bodies}` : ''}
+  </article>`;
+}
+
+function footerHTML() {
+  const F = A.footer[lang], S = STR[lang];
+  return `<footer class="end"><p class="last">${F.last}</p><p class="thanks">${F.thanks}</p>
+    <details class="more method"><summary>${S.method}</summary><p>${F.note}</p><p>${F.coverNote}</p></details>
+    ${A.tracks.some(t => t.suno) ? `<button class="prodtoggle" id="prodtoggle" type="button" aria-pressed="${prod}">${prod ? S.prodOn : S.prodOff}</button>` : ''}</footer>`;
+}
+
+function render() {
+  const S = STR[lang];
+  wrap.innerHTML = heroHTML() + listHTML()
+    + `<section class="track" id="track" aria-label="${S.trackLabel}"><svg id="plot" aria-hidden="true"></svg><div class="cards">${MAIN.map(cardHTML).join('')}</div></section>`
+    + footerHTML()
+    + `<div class="silence" aria-hidden="true"></div>`
+    + `<section class="hidden-track" aria-label="${S.hiddenLabel}"><p class="eyebrow">${L(A.hiddenEyebrow)}</p>${cardHTML(HIDDEN)}</section>`;
+  rail.setAttribute('aria-label', S.rail);
+  rail.innerHTML = `<ol>${A.tracks.map(t => `<li><a href="#tr-${t.id}" data-go="${t.id}" title="${esc(L(t.title).replace(/<[^>]+>/g, ''))}">${L(t.num)}</a></li>`).join('')}</ol>`;
+  document.documentElement.classList.toggle('prod', prod);
+  bindPage();
+}
+
+// ---------- layout: place the cards and draw the line ----------
+const NS = 'http://www.w3.org/2000/svg';
+function el(name, attrs, parent) {
+  const e = document.createElementNS(NS, name);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  parent.appendChild(e); return e;
+}
+// Piecewise-linear map between t and page y. Each card sits at its zero; the line is lengthened
+// wherever a card needs more room than the gap allows, and jumps across the centered theorem.
+function interp(xs, ys, x) {
+  let i = 1;
+  while (i < xs.length - 1 && x > xs[i]) i++;
+  const f = (x - xs[i - 1]) / (xs[i] - xs[i - 1]);
+  return ys[i - 1] + f * (ys[i] - ys[i - 1]);
+}
+function layout() {
+  if (!track) return;
+  const W = track.clientWidth;
+  const narrow = W < 720;
+  track.classList.add('placed');
+  track.classList.toggle('balanced', !narrow);
+
+  const lineX = narrow ? 28 : Math.round(W / 2);
+  const air = narrow ? 14 : 40;   // clear space between the widest swing and a card
+  const gutter = narrow ? Math.ceil(8 * Z_PEAK) + air : Math.max(120, Math.min(168, lineX - 300));
+  const amp = narrow ? 8 : (gutter - air) / Z_PEAK;
+  const cardW = narrow ? Math.min(560, W - (lineX + gutter)) : Math.max(220, Math.min(440, lineX - gutter - 8));
+  const centerW = Math.min(540, W - 32);
+  const PXB = narrow ? 30 : 44;   // px per unit of t where nothing needs extra room
+  const GAP = narrow ? 44 : 72, ANCH = 10, HEAD = 64;   // ANCH: the zero sits on the card's first row
+  const MIN_STEP = narrow ? 0 : 132;
+
+  const ts = cards.map(c => parseFloat(c.dataset.t));
+  const sides = cards.map((c, i) => {
+    if (narrow) return 'right';
+    if (c.classList.contains('kind-prelude') || c.classList.contains('kind-theorem')) return 'center';
+    return zAt(ts[i] + 0.05) >= 0 ? 'right' : 'left';
+  });
+  cards.forEach((c, i) => {
+    c.classList.remove('side-left', 'side-right', 'side-center');
+    c.classList.add('side-' + sides[i]);
+    const w = sides[i] === 'center' ? centerW : cardW;
+    c.style.width = w + 'px';
+    c.style.left = (sides[i] === 'center' ? (W - w) / 2 : sides[i] === 'left' ? lineX - gutter - w : lineX + gutter) + 'px';
+  });
+
+  const hs = cards.map(c => c.offsetHeight);
+  const opens = sides[0] === 'center';           // Riemann above the line's start
+  const y0 = opens ? 4 + hs[0] + HEAD : 0;
+  const KT = [0], KY = [y0], tops = [];
+  const bottom = { left: -1e9, right: -1e9 };
+  if (opens) tops[0] = 4;
+  let tailT = null;                               // where the fading tail starts
+  ts.forEach((t, i) => {
+    if (opens && i === 0) return;
+    const pt = KT[KT.length - 1], py = KY[KY.length - 1];
+    let y = py + (t - pt) * PXB;
+    if (KT.length > 1) y = Math.max(y, py + MIN_STEP);
+    y = Math.max(y, y0 + ANCH);
+    const theorem = cards[i].classList.contains('kind-theorem');
+    if (sides[i] === 'center') {
+      // the line runs into the top of the centered card and comes out under it
+      y = Math.max(y, bottom.left + GAP - HEAD, bottom.right + GAP - HEAD);
+      KT.push(t); KY.push(y);
+      tops[i] = y + HEAD;
+      bottom.left = bottom.right = tops[i] + hs[i];
+      KT.push(t + 1e-4); KY.push(bottom.left + HEAD);
+    } else {
+      const blocks = narrow ? ['left', 'right'] : [sides[i]];
+      blocks.forEach(s => { y = Math.max(y, bottom[s] + GAP + ANCH); });
+      KT.push(t); KY.push(y);
+      tops[i] = y - ANCH;
+      bottom[sides[i]] = tops[i] + hs[i];
+      if (narrow) bottom.left = bottom.right = bottom[sides[i]];
+      if (theorem) { KT.push(t + 1e-4); KY.push(bottom[sides[i]] + GAP); }
+    }
+    if (theorem) tailT = t + 1e-4;
+  });
+  const lastT0 = KT[KT.length - 1], lastY0 = KY[KY.length - 1];
+  KT.push(TEND); KY.push(lastY0 + (TEND - lastT0) * PXB);
+  const Y = t => interp(KT, KY, t), T = y => interp(KY, KT, y);
+  const yEnd = Y(TEND);
+  const H = Math.ceil(Math.max(yEnd, ...tops.map((top, i) => top + hs[i])) + 24);
+  cards.forEach((c, i) => { c.style.top = tops[i] + 'px'; });
+  track.style.height = H + 'px';
+  svg.setAttribute('width', W); svg.setAttribute('height', H);
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  svg.textContent = '';
+
+  // after the theorem, everything fades out together
+  const fadeFrom = tailT != null ? Y(tailT) : yEnd;
+  const defs = el('defs', {}, svg);
+  const grad = el('linearGradient', { id: 'fade', gradientUnits: 'userSpaceOnUse', x1: 0, y1: fadeFrom, x2: 0, y2: yEnd }, defs);
+  [[0, 1], [.5, .4], [1, 0]].forEach(([o, a]) => el('stop', { offset: o, 'stop-color': '#fff', 'stop-opacity': a }, grad));
+  const mask = el('mask', { id: 'fademask', maskUnits: 'userSpaceOnUse', x: 0, y: 0, width: W, height: H }, defs);
+  el('rect', { x: 0, y: 0, width: W, height: H, fill: 'url(#fade)' }, mask);
+  const g = el('g', { mask: 'url(#fademask)' }, svg);
+
+  const samples = [];
+  for (let t = 0; t <= TEND + 1e-9; t += DT / 2) samples.push(t);
+  KT.forEach(k => samples.push(k));
+  samples.sort((a, b) => a - b);
+  let pos = `M${lineX},${y0}`, neg = `M${lineX},${y0}`, curve = '';
+  samples.forEach(t => {
+    const z = zAt(t), y = Y(t).toFixed(1);
+    pos += `L${(lineX + Math.max(z, 0) * amp).toFixed(1)},${y}`;
+    neg += `L${(lineX + Math.min(z, 0) * amp).toFixed(1)},${y}`;
+    curve += `${curve ? 'L' : 'M'}${(lineX + z * amp).toFixed(1)},${y}`;
+  });
+  pos += `L${lineX},${yEnd.toFixed(1)}Z`; neg += `L${lineX},${yEnd.toFixed(1)}Z`;
+  el('path', { d: pos, class: 'pos' }, g);
+  el('path', { d: neg, class: 'neg' }, g);
+  for (let t = 5; t < TEND; t += 5) {
+    const y = Y(t);
+    el('line', { x1: lineX - 6, x2: lineX + 6, y1: y, y2: y, class: 'tick' }, g);
+    if (!narrow && ALL_ZEROS.some(z => Math.abs(Y(z) - y) < 30)) continue;
+    const tx = el('text', { x: narrow ? lineX - 10 : lineX - (amp * Z_PEAK + 12), y: y + 3.5, 'text-anchor': 'end', class: 'ticklabel' }, g);
+    tx.textContent = t;
+  }
+  if (y0 > 0) el('line', { x1: lineX, x2: lineX, y1: y0 - HEAD + 14, y2: y0, class: 'axis' }, g);
+  el('line', { x1: lineX, x2: lineX, y1: y0, y2: yEnd, class: 'axis' }, g);
+  el('path', { d: curve, class: 'curve' }, g);
+  if (!narrow) {
+    const lab = el('text', { x: lineX + 14, y: y0 > 0 ? y0 - 16 : 16, 'text-anchor': 'start', class: 'relabel' }, g);
+    lab.textContent = 'Re(s) = ½';
+  }
+  ALL_ZEROS.forEach((z, k) => {
+    const y = Y(z);
+    if (k >= ZEROS.length) { el('circle', { cx: lineX, cy: y, r: 3.5, class: 'zdot later' }, g); return; }
+    const side = sides[ts.findIndex(t => Math.abs(t - z) < 1e-3)];
+    if (side === 'left') el('line', { x1: lineX - gutter + 2, x2: lineX - 7, y1: y, y2: y, class: 'leader' }, g);
+    else if (side === 'right') el('line', { x1: lineX + 7, x2: lineX + gutter - 2, y1: y, y2: y, class: 'leader' }, g);
+    el('circle', { cx: lineX, cy: y, r: 5, class: 'zdot' }, g);
+  });
+  G = { lineX, amp, Y, T, y0, yEnd };
+  update();
+}
+
+// ---------- sound: each zero chimes at 16 × its height in Hz ----------
+let ctx = null, soundOn = false;
+// Must run inside a click: creates the audio context and lets iPhones play with the silent switch on.
+async function ensureAudio() {
+  try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
+  ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+  if (ctx.state !== 'running') await ctx.resume();
+}
+btn.addEventListener('click', async () => {
+  soundOn = !soundOn;
+  btn.setAttribute('aria-pressed', soundOn);
+  btn.textContent = soundOn ? STR[lang].on : STR[lang].off;
+  if (soundOn) {
+    try { await ensureAudio(); chime(16 * ZEROS[0], .5); }
+    catch (e) { soundOn = false; btn.setAttribute('aria-pressed', false); btn.textContent = STR[lang].na; }
+  }
+});
+function chime(f, vol = 1) {
+  if (!ctx) return;
+  const now = ctx.currentTime, out = ctx.createGain();
+  out.gain.setValueAtTime(0, now);
+  out.gain.linearRampToValueAtTime(0.16 * vol, now + 0.01);
+  out.gain.exponentialRampToValueAtTime(0.0001, now + 3.2);
+  out.connect(ctx.destination);
+  [[1, 1], [2, .22], [3.01, .07]].forEach(([m, a]) => {
+    const o = ctx.createOscillator(), gn = ctx.createGain();
+    o.type = 'sine'; o.frequency.value = f * m; gn.gain.value = a;
+    o.connect(gn).connect(out); o.start(now); o.stop(now + 3.3);
+  });
+}
+// A card's pitch button rings the recorded bell for that zero (materials/bell-*.mp3), same pitch.
+const bells = new Map();
+async function ring(b) {
+  b.classList.add('on'); setTimeout(() => b.classList.remove('on'), 1200);
+  const src = b.dataset.bell;
+  if (src) {
+    let a = bells.get(src);
+    if (!a) { a = new Audio(src); bells.set(src, a); }
+    try { a.currentTime = 0; await a.play(); return; } catch (e) {}
+  }
+  try { await ensureAudio(); chime(parseFloat(b.dataset.hz)); } catch (e) {}
+}
+
+// ---------- players ----------
+function pauseOthers(except) {
+  document.querySelectorAll('.player audio').forEach(a => { if (a !== except) a.pause(); });
+}
+function wirePlayer(pl) {
+  const a = pl.querySelector('audio'), play = pl.querySelector('.play'), bar = pl.querySelector('.bar');
+  const fill = bar.querySelector('.fill'), knob = bar.querySelector('.knob'), time = pl.querySelector('.time');
+  const chaps = [...pl.querySelectorAll('.chap')];
+  const marks = () => {
+    if (!a.duration || bar.querySelector('.mark')) return;
+    chaps.forEach(c => {
+      const at = parseFloat(c.dataset.at);
+      if (at <= 0) return;
+      const m = document.createElement('i'); m.className = 'mark';
+      m.style.left = (at / a.duration * 100) + '%';
+      bar.insertBefore(m, knob);
+    });
+    bar.setAttribute('aria-valuemax', Math.round(a.duration));
+  };
+  const draw = () => {
+    const d = a.duration || 0, c = a.currentTime || 0, f = d ? c / d : 0;
+    fill.style.width = knob.style.left = (f * 100) + '%';
+    time.textContent = d ? `${fmt(c)} / ${fmt(d)}` : fmt(c);
+    bar.setAttribute('aria-valuenow', Math.round(c));
+    bar.setAttribute('aria-valuetext', fmt(c));
+    let k = -1;
+    chaps.forEach((ch, i) => { if (parseFloat(ch.dataset.at) <= c + .05) k = i; });
+    const started = c > 0 || !a.paused;
+    chaps.forEach((ch, i) => ch.classList.toggle('now', started && i === k));
+  };
+  const state = () => {
+    const on = !a.paused;
+    play.setAttribute('aria-pressed', on);
+    play.innerHTML = on ? ICON.pause : ICON.play;
+    play.setAttribute('aria-label', on ? STR[lang].pause : STR[lang].play);
+    draw();
+  };
+  a.addEventListener('loadedmetadata', () => { marks(); draw(); });
+  a.addEventListener('timeupdate', draw);
+  a.addEventListener('play', () => { pauseOthers(a); state(); });
+  a.addEventListener('pause', state);
+  a.addEventListener('ended', state);
+  play.addEventListener('click', () => { if (a.paused) a.play().catch(() => {}); else a.pause(); });
+  const seekTo = x => {
+    const r = bar.getBoundingClientRect();
+    const f = Math.min(1, Math.max(0, (x - r.left) / r.width));
+    if (a.duration) { a.currentTime = f * a.duration; draw(); }
+  };
+  bar.addEventListener('pointerdown', e => {
+    bar.setPointerCapture(e.pointerId); seekTo(e.clientX);
+    const move = ev => seekTo(ev.clientX);
+    const up = () => { bar.removeEventListener('pointermove', move); bar.removeEventListener('pointerup', up); bar.removeEventListener('pointercancel', up); };
+    bar.addEventListener('pointermove', move); bar.addEventListener('pointerup', up); bar.addEventListener('pointercancel', up);
+  });
+  bar.addEventListener('keydown', e => {
+    const step = { ArrowRight: 5, ArrowUp: 5, ArrowLeft: -5, ArrowDown: -5, Home: -1e9, End: 1e9 }[e.key];
+    if (!step || !a.duration) return;
+    e.preventDefault();
+    a.currentTime = Math.min(a.duration, Math.max(0, a.currentTime + step)); draw();
+  });
+  chaps.forEach(c => c.addEventListener('click', () => { a.currentTime = parseFloat(c.dataset.at); a.play().catch(() => {}); }));
+  if (a.readyState >= 1) marks();
+  draw();
+}
+
+// ---------- live readout: where the middle of the screen sits on the line ----------
+function update() {
+  if (!G) return;
+  const r = track.getBoundingClientRect();
+  const mid = innerHeight / 2, yc = mid - r.top;
+  const inside = yc >= G.y0 && yc <= G.yEnd;
+  const t = yc < G.y0 ? -1 : yc > G.yEnd ? TEND + 1 : G.T(yc);
+  let covered = false;
+  track.querySelectorAll('.card.side-center').forEach(c => {
+    const cr = c.getBoundingClientRect();
+    if (mid >= cr.top && mid <= cr.bottom) covered = true;
+  });
+  bead.hidden = !inside || covered;
+  if (inside) {
+    const z = zAt(t);
+    bead.style.left = (r.left + G.lineX + z * G.amp) + 'px';
+    read.innerHTML = `t = <b>${t.toFixed(2)}</b> · Z(t) = <b>${(z >= 0 ? '+' : '−') + Math.abs(z).toFixed(3)}</b>`;
+  } else {
+    read.textContent = t < 0 ? STR[lang].start : STR[lang].after;
+  }
+  if (lastT !== null && soundOn) {
+    const lo = Math.min(lastT, t), hi = Math.max(lastT, t);
+    const crossed = ALL_ZEROS.filter(g => g > lo && g <= hi);
+    crossed.slice(-3).forEach((g, i) => setTimeout(() => chime(16 * g, g > ZEROS[ZEROS.length - 1] + 1e-3 ? .45 : 1), i * 90));
+  }
+  lastT = t;
+  // rail: the last card whose top has passed the middle of the screen
+  rail.classList.toggle('on', r.top < innerHeight * .6);
+  let now = null;
+  wrap.querySelectorAll('.card').forEach(c => { if (c.getBoundingClientRect().top <= mid) now = c.dataset.id; });
+  rail.querySelectorAll('a').forEach(a => a.classList.toggle('now', a.dataset.go === now));
+}
+
+// ---------- wiring ----------
+function relayoutKeeping(anchor) {
+  const before = anchor.getBoundingClientRect().top;
+  layout();
+  window.scrollBy({ top: anchor.getBoundingClientRect().top - before, behavior: 'instant' });
+  lastT = null; update();
+}
+function applyPanels(card) {
+  const k = openPanels.get(card.dataset.id);
+  card.querySelectorAll('.tab').forEach(b => b.setAttribute('aria-expanded', b.dataset.panel === k));
+  card.querySelectorAll('.panel').forEach(p => { p.hidden = !p.classList.contains('panel-' + k); });
+}
+function goTo(id) {
+  const c = document.getElementById('tr-' + id);
+  if (!c) return;
+  window.scrollTo({ top: c.getBoundingClientRect().top + scrollY - innerHeight * .18 });
+}
+function bindPage() {
+  track = document.getElementById('track');
+  svg = document.getElementById('plot');
+  cards = [...track.querySelectorAll('.card')];
+  G = null; lastT = null;
+  const S = STR[lang];
+  wrap.querySelectorAll('.card').forEach(c => {
+    c.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => {
+      const id = c.dataset.id, k = b.dataset.panel;
+      if (openPanels.get(id) === k) openPanels.delete(id); else openPanels.set(id, k);
+      applyPanels(c);
+      relayoutKeeping(c);
+    }));
+    const p = c.querySelector('.pitch');
+    if (p) p.addEventListener('click', () => ring(p));
+  });
+  wrap.querySelectorAll('.copy').forEach(b => b.addEventListener('click', () => {
+    const pre = b.closest('.pblock').querySelector('pre');
+    const done = () => { b.textContent = S.copied; b.classList.add('done'); setTimeout(() => { b.textContent = S.copy; b.classList.remove('done'); }, 1500); };
+    const select = () => { const r = document.createRange(); r.selectNodeContents(pre); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); b.textContent = S.selected; };
+    try { navigator.clipboard.writeText(pre.textContent).then(done, select); } catch (e) { select(); }
+  }));
+  wrap.querySelectorAll('.player').forEach(wirePlayer);
+  document.querySelectorAll('[data-go]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); goTo(a.dataset.go); }));
+  wrap.querySelectorAll('details').forEach(d => d.addEventListener('toggle', () => { lastT = null; layout(); }));
+  const pt = document.getElementById('prodtoggle');
+  if (pt) pt.addEventListener('click', () => {
+    prod = !prod;
+    try { localStorage.setItem('critical-line-prod', prod ? '1' : '0'); } catch (e) {}
+    document.documentElement.classList.toggle('prod', prod);
+    pt.setAttribute('aria-pressed', prod);
+    pt.textContent = prod ? S.prodOn : S.prodOff;
+    if (!prod) for (const [id, k] of openPanels) if (k === 'suno') openPanels.delete(id);
+    wrap.querySelectorAll('.card').forEach(applyPanels);
+    relayoutKeeping(pt);
+  });
+  layout();
+}
+
+// ---------- language switch: same page, #en for English ----------
+function setLang(l, keepPlace) {
+  if (l === lang) return;
+  // keep the card nearest the middle of the screen where it is
+  let anchor = null, offset = 0, best = Infinity;
+  wrap.querySelectorAll('.card').forEach(c => {
+    const r = c.getBoundingClientRect(), d = Math.abs((r.top + r.bottom) / 2 - innerHeight / 2);
+    if (d < best && r.bottom > 0 && r.top < innerHeight) { best = d; anchor = c.dataset.id; offset = r.top; }
+  });
+  const max = () => Math.max(1, document.documentElement.scrollHeight - innerHeight);
+  const ratio = scrollY / max();
+  document.querySelectorAll('audio').forEach(a => a.pause());
+  lang = l;
+  const S = STR[l];
+  document.documentElement.lang = S.html;
+  document.title = S.title;
+  langBtn.textContent = S.other;
+  langBtn.setAttribute('lang', S.otherLang);
+  langBtn.setAttribute('aria-label', S.otherLabel);
+  btn.textContent = soundOn ? S.on : S.off;
+  render();
+  if (!keepPlace) return;
+  const c = anchor && document.getElementById('tr-' + anchor);
+  if (c) window.scrollBy({ top: c.getBoundingClientRect().top - offset, behavior: 'instant' });
+  else window.scrollTo({ top: ratio * max(), behavior: 'instant' });
+}
+langBtn.addEventListener('click', () => {
+  const l = lang === 'en' ? 'zh' : 'en';
+  setLang(l, true);
+  try { history.replaceState(null, '', '#' + l); } catch (e) {}
+});
+addEventListener('hashchange', () => {
+  if (location.hash === '#en') setLang('en', true);
+  else if (location.hash === '#zh' || location.hash === '') setLang('zh', true);
+});
+
+addEventListener('scroll', update, { passive: true });
+let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(layout, 120); });
+document.documentElement.lang = 'zh-CN';
+read.textContent = STR.zh.start;
+render();
+if (location.hash === '#en') setLang('en', false);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
+</script>
+</body>
+</html>
