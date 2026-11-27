@@ -83,7 +83,7 @@ button { font: inherit; }
 
 /* ---------- hero ---------- */
 .hero { max-width: 780px; margin: 0 auto; padding: clamp(32px, 7vw, 90px) 0 0; }
-.masthead { display: grid; gap: 32px; align-items: center; justify-items: center; }
+.masthead { display: grid; gap: 18px; align-items: center; justify-items: center; }
 .cover { margin: 0; width: min(54vw, 250px); }
 .cover a, .cover img { display: block; width: 100%; }
 .cover img { height: auto; box-shadow: 0 12px 26px -14px rgba(0, 0, 0, .38); }
@@ -96,7 +96,7 @@ h1 .zhsub { font: 500 .36em/1.4 var(--serif); letter-spacing: .2em; }
 .epigraph { margin: 22px 0 20px; }
 .epigraph blockquote { margin: 0; font: 500 clamp(19px, 2vw, 24px)/1.55 var(--serif); }
 html:lang(en) .epigraph blockquote { font: italic 24px/1.25 var(--latin); }
-.epigraph figcaption { margin-top: 4px; font: var(--fs-2)/1.5 var(--sans); color: var(--muted); }
+.epigraph figcaption { margin-top: 1px; font: var(--fs-2)/1.5 var(--sans); color: var(--muted); }
 .hero-play { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 11px 18px; background: var(--ink); color: var(--bg); border: 0; border-radius: 2px; cursor: pointer; }
 .hero-play svg, .av svg { width: 12px; height: 12px; fill: currentColor; }
 .hero-play:hover { background: var(--zero); }
@@ -108,23 +108,25 @@ html:lang(en) .epigraph blockquote { font: italic 24px/1.25 var(--latin); }
   .masthead { grid-template-columns: minmax(270px, 320px) minmax(0, 1fr); gap: clamp(40px, 4vw, 60px); }
   .cover { width: 100%; }
   .mast-text { justify-self: start; justify-items: start; text-align: left; }
+  .epigraph { margin: 34px 0 24px; }
   .gloss { margin-top: 30px; }
 }
 
 /* ---------- tracklist ---------- */
-.tl { max-width: 780px; margin: 56px auto 0; display: grid; gap: 14px; }
+.tl { max-width: 780px; margin: 32px auto 0; display: grid; gap: 12px; }
+.tl .crossing { justify-self: center; width: 36px; height: 26px; }
 .tl .eyebrow { text-align: center; }
 .tracklist { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; grid-auto-flow: column; grid-template-rows: repeat(var(--rows, 6), auto); column-gap: 40px; }
 .tracklist li { display: flex; align-items: center; border-bottom: 1px solid var(--rule); }
 .tracklist li:first-child, .tracklist li:nth-child(7) { border-top: 1px solid var(--rule); }
 .tracklist a { flex: 1; min-width: 0; display: grid; grid-template-columns: 2.8em minmax(0, 1fr) auto; gap: 10px; align-items: baseline; padding: 9px 6px; color: inherit; text-decoration: none; transition: background .2s; }
 .tracklist a:hover { background: rgba(231, 117, 0, .12); }
-.tracklist .n { font-size: var(--fs-2); font-weight: 600; letter-spacing: .06em; color: var(--zero); }
+.tracklist .n { font: 400 var(--fs-2)/1.4 var(--mono); color: var(--muted); }
 .tracklist .ti { font: 500 var(--fs-4)/1.3 var(--title); }
 .tracklist .wh { font-size: var(--fs-2); color: var(--muted); text-align: right; }
 .tracklist a:hover .ti { color: var(--zero); }
-.tracklist .av { display: inline-flex; align-items: center; gap: 4px; font: var(--fs-2) var(--sans); color: var(--zero); background: transparent; border: 0; padding: 0 4px; min-height: 44px; cursor: pointer; }
-.tracklist .av:hover { text-decoration: underline; }
+.tracklist .av { display: grid; place-items: center; flex: 0 0 44px; height: 44px; color: var(--ink); background: transparent; border: 0; cursor: pointer; }
+.tracklist .av:hover, .tracklist .av:focus-visible { color: var(--zero); background: var(--pos); }
 .player.full { border: 0; border-top: 1px solid var(--rule); border-radius: 0; padding: 12px 0 0; }
 .player.full .ptext { color: var(--zero); letter-spacing: .04em; }
 .player.full .ptext b { color: inherit; }
@@ -186,7 +188,7 @@ html:lang(en) .epigraph blockquote { font: italic 24px/1.25 var(--latin); }
   --bg: var(--tiger); --ink: var(--pelt); --muted: #2B1A08; --zero: var(--pelt);
   --cardline: rgba(11, 11, 12, .28); --rule: rgba(11, 11, 12, .3);
   background: var(--tiger); color: var(--pelt); border-color: var(--pelt);
-  box-shadow: 0 22px 50px -22px rgba(0, 0, 0, .55);
+  border-radius: 0;
 }
 .card.kind-theorem ::selection { background: var(--pelt); color: var(--tiger); }
 .card.kind-theorem .title { font-size: var(--fs-6); }
@@ -275,7 +277,7 @@ html:lang(en) .epigraph blockquote { font: italic 24px/1.25 var(--latin); }
 .end .method summary { display: flex; justify-content: center; }
 .silence { height: 75vh; }
 .hidden-track { display: grid; justify-items: center; gap: 16px; padding-bottom: 140px; }
-.hidden-track .card { width: min(460px, 100%); border-style: dashed; border-color: var(--zero); }
+.hidden-track .card { width: min(460px, 100%); border: 0; background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; }
 
 /* ---------- rail: where you are among the tracks ---------- */
 .rail { position: fixed; z-index: 4; left: max(20px, env(safe-area-inset-left, 0px)); top: 50%; transform: translateY(-50%); display: none; opacity: 0; pointer-events: none; transition: opacity .3s; }
@@ -389,12 +391,19 @@ function heroHTML() {
 }
 function recordingButton(t, featured = false) {
   const S = STR[lang], title = esc(L(t.title));
-  return `<button type="button" class="${featured ? 'hero-play' : 'av'}" data-recording="${t.id}" aria-label="${S.listenTo(title)}">${ICON.play}<span>${featured ? S.listenTo(title) : S.listen}</span></button>`;
+  return `<button type="button" class="${featured ? 'hero-play' : 'av'}" data-recording="${t.id}" aria-label="${S.listenTo(title)}">${ICON.play}${featured ? '<span>' + S.listenTo(title) + '</span>' : ''}</button>`;
 }
 function listHTML() {
   const S = STR[lang];
   const rows = A.tracks.map(t => `<li class="${t.kind}"><a href="#tr-${t.id}" data-go="${t.id}"><span class="n">${L(t.num)}</span><span class="ti">${L(t.title)}</span><span class="wh">${esc(L(t.short))}</span></a>${t.audio ? recordingButton(t) : ''}</li>`);
-  return `<nav class="tl" aria-label="${S.tracklist}"><h2 class="eyebrow">${S.tracklist}</h2>
+  // Sample t = 10…18, spanning the first zero in the main plot.
+  const crossing = Array.from({ length: 33 }, (_, i) =>
+    `${(16 + 8 * zAt(10 + i / 4)).toFixed(2)},${1 + i * 0.75}`).join(' ');
+  return `<nav class="tl" aria-label="${S.tracklist}">
+    <svg class="crossing" viewBox="0 0 36 26" aria-hidden="true" fill="none">
+      <path d="M16 0v26" stroke="var(--muted)" stroke-width=".8"/>
+      <polyline points="${crossing}" stroke="var(--curve)" stroke-width="1.6"/>
+    </svg><h2 class="eyebrow">${S.tracklist}</h2>
     <ol class="tracklist" style="--rows:${Math.ceil(rows.length / 2)}">${rows.join('')}</ol></nav>`;
 }
 
@@ -425,17 +434,21 @@ function cardHTML(t) {
   const open = openPanels.get(t.id);
   const tabs = panels.map(p => `<button class="tab${p.prod ? ' prod-only' : ''}" type="button" data-panel="${p.key}" aria-expanded="${open === p.key}" aria-controls="p-${t.id}-${p.key}">${p.label}</button>`).join('');
   const bodies = panels.map(p => `<div class="panel panel-${p.key}" id="p-${t.id}-${p.key}"${open === p.key ? '' : ' hidden'}>${p.html}</div>`).join('');
+  const hiddenTrack = t.kind === 'hidden';
+  const notes = `<p class="lemma">${t.lemmaLabel ? `<span class="lbl">${L(t.lemmaLabel)}</span>` : ''}${L(t.lemma)}${t.kind === 'theorem' ? '<span class="qed">∎</span>' : ''}</p>
+    <p class="story">${L(t.story)}</p>
+    ${t.music ? `<p class="music">${L(t.music)}</p>` : ''}`;
+  const fullPlayer = t.audio ? playerHTML({ src: t.audio, label: S.listen }) : '';
   return `<article class="card kind-${t.kind}" id="tr-${t.id}" data-id="${t.id}"${t.t != null ? ` data-t="${t.t}"` : ''} aria-labelledby="h-${t.id}">
-    <div class="zrow"><span class="num">${L(t.num)}</span><span class="coord">${L(t.coord)}</span>${hz
-      ? `<button class="pitch" type="button" data-hz="${hz}"${t.bell ? ` data-bell="${t.bell}"` : ''} aria-label="${S.pitch(hz)}">♩ ${hz} Hz</button>` : ''}</div>
+    ${hiddenTrack ? '' : `<div class="zrow"><span class="num">${L(t.num)}</span><span class="coord">${L(t.coord)}</span>${hz
+      ? `<button class="pitch" type="button" data-hz="${hz}"${t.bell ? ` data-bell="${t.bell}"` : ''} aria-label="${S.pitch(hz)}">♩ ${hz} Hz</button>` : ''}</div>`}
     <h2 class="title" id="h-${t.id}">${L(t.title)}</h2>
     <div class="who"><span class="name">${esc(L(t.who))}</span>${t.years ? `<span class="yrs">${L(t.years)}</span>` : ''}</div>
-    <p class="lemma">${t.lemmaLabel ? `<span class="lbl">${L(t.lemmaLabel)}</span>` : ''}${L(t.lemma)}${t.kind === 'theorem' ? '<span class="qed">∎</span>' : ''}</p>
-    <p class="story">${L(t.story)}</p>
-    ${t.music ? `<p class="music">${L(t.music)}</p>` : ''}
-    ${t.audio ? playerHTML({ src: t.audio, label: S.listen }) : ''}
+    ${hiddenTrack ? fullPlayer : notes}
+    ${hiddenTrack ? `<details class="more"><summary>${lang === 'zh' ? '曲目手记' : 'Track notes'}</summary>${notes}` : fullPlayer}
     ${t.player ? playerHTML(t.player) : ''}
     ${panels.length ? `<div class="tabs">${tabs}</div>${bodies}` : ''}
+    ${hiddenTrack ? '</details>' : ''}
   </article>`;
 }
 
@@ -691,7 +704,7 @@ function wirePlayer(pl) {
     shortcuts.forEach(b => {
       const label = on ? STR[lang].pauseTrack(title) : STR[lang].listenTo(title);
       b.setAttribute('aria-label', label);
-      b.innerHTML = (on ? ICON.pause : ICON.play) + '<span>' + esc(b.classList.contains('hero-play') ? label : STR[lang].listen) + '</span>';
+      b.innerHTML = (on ? ICON.pause : ICON.play) + (b.classList.contains('hero-play') ? '<span>' + esc(label) + '</span>' : '');
     });
     draw();
   };
