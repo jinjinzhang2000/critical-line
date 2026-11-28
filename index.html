@@ -99,6 +99,7 @@ html:lang(en) .epigraph blockquote { font: italic 24px/1.25 var(--latin); }
 .epigraph figcaption { margin-top: 1px; font: var(--fs-2)/1.5 var(--sans); color: var(--muted); }
 .hero-play { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 11px 18px; background: var(--ink); color: var(--bg); border: 0; border-radius: 2px; cursor: pointer; }
 .hero-play svg, .av svg { width: 12px; height: 12px; fill: currentColor; }
+.essay-link { display: inline-block; margin-top: 12px; color: var(--zero); text-underline-offset: .2em; }
 .hero-play:hover { background: var(--zero); }
 .gloss { margin: 26px auto 0; width: fit-content; max-width: min(62ch, 100%); text-align: start; }
 .gloss summary { display: flex; justify-content: center; min-height: 36px; align-items: center; }
@@ -384,7 +385,8 @@ function heroHTML() {
       <figure class="cover"><a href="cover/cover.png" target="_blank" rel="noopener"><img src="cover/cover.png" width="1000" height="1000" alt="${esc(H.coverAlt)}"></a></figure>
       <div class="mast-text"><p class="eyebrow">${esc(H.eyebrow)}</p>${h1}
         <figure class="epigraph"><blockquote>${esc(H.excerpt)}</blockquote><figcaption>${esc(H.cite)}</figcaption></figure>
-        ${first ? recordingButton(first, true) : ''}</div>
+        ${first ? recordingButton(first, true) : ''}
+        <a class="essay-link" href="essay.html" hreflang="zh-CN" target="_blank" rel="noopener">${lang === 'zh' ? '阅读创作长评' : 'Read the essay (Chinese)'}</a></div>
     </div>
     <details class="more gloss"><summary>${S.readHow}</summary><p class="de" lang="de">${esc(H.german)}</p><p>${esc(H.translation)}</p><p>${esc(H.coverCaption)}</p><p class="formula">ζ(s) = 0 &nbsp;⇒&nbsp; Re(s) = ½</p><p>${H.how}</p><p>${H.gloss}</p></details>
   </header>`;
