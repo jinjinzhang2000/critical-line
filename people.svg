@@ -18,17 +18,6 @@
     <text x="61" y="51" fill="currentColor" font-size="29" font-style="italic">G</text>
     <path d="M83 44h25c22 0 20 31-2 31H71q-6 0-6-7v-8m-5 5 5-6 5 6" fill="none" stroke="var(--accent)" stroke-width="2"/>
   </symbol>
-  <symbol id="fitzgerald" viewBox="0 0 144 84">
-    <!-- Gatsby's shore in the foreground, Daisy's dock across the bay. -->
-    <path d="M8 46h128" stroke="currentColor" stroke-width="1.4" opacity=".45"/>
-    <path d="M8 53L28 54 24 57 43 60 40 63 60 70 75 76H8z" fill="currentColor" opacity=".83"/>
-    <path d="M8 53L28 54 24 57 43 60 40 63 60 70 75 76" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linejoin="round"/>
-    <path d="M136 39h-34v8m25-8v8m-14-8v7M102 39V27" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-    <circle cx="102" cy="24" r="9" fill="#4baf79" opacity=".23"/>
-    <circle cx="102" cy="24" r="4.2" fill="#479d6a"/>
-    <path d="M98 52h9m-13 5h16m-20 5h19m-22 6h22" stroke="#479d6a" stroke-width="1.7" stroke-linecap="round"/>
-    <path d="M39 52h16m4 10h14m45-7h12m-9 11h11M49 69h12" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity=".37"/>
-  </symbol>
   <symbol id="nash" viewBox="0 0 144 84">
     <path d="M26 9v60h91" fill="none" stroke="currentColor" opacity=".5"/>
     <path d="M30 58L112 17" stroke="currentColor" stroke-width="2"/>
@@ -67,16 +56,6 @@
     <g fill="none" stroke="currentColor" stroke-width="1.5"><rect x="11" y="25" width="41" height="32" rx="2"/><rect x="89" y="11" width="44" height="60" rx="2"/><path d="M89 26h44m-44 15h44m-44 15h44"/></g>
     <g fill="none" stroke="var(--accent)" stroke-width="1.8"><path d="M54 33h28l-4-4m4 4-4 4m8 12H57l4-4m-4 4 4 4"/></g>
     <g fill="currentColor" font-family="monospace" font-size="10" text-anchor="middle"><text x="31" y="45">CPU</text><text x="111" y="22">LOAD</text><text x="111" y="37">ADD</text><text x="111" y="52">0011</text><text x="111" y="67">0101</text></g>
-  </symbol>
-  <symbol id="morrison" viewBox="0 0 144 84">
-    <!-- The bird that stands for language in Morrison’s Nobel lecture. -->
-    <path d="M44 49l13-12c4-5 9-7 15-7l7-10c4-5 11-5 15-1l4 5 8 3-9 3c-2 11-13 17-26 16l-6-1-21 9z" fill="var(--accent)"/>
-    <path d="M59 41l15-7m-9 8 15-4" fill="none" stroke="var(--ground)" stroke-width="1.7" stroke-linecap="round"/>
-    <circle cx="91" cy="24" r="1.7" fill="var(--ground)"/>
-    <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M20 62l13-9q5-3 9 0l12 7 11 1q7 1 5 7h-20m-20-5q6 2 13 8 7 6 20 6h27"/>
-      <path d="M124 56l-10-9q-4-4-8-1l-14 11-13 3q-7 1-6 8h16m25-10-13 13q-6 6-15 6"/>
-    </g>
   </symbol>
   <symbol id="weil" viewBox="0 0 144 84">
     <g fill="none" stroke="currentColor"><path d="M25 42h94M70 5v73" opacity=".45"/><circle cx="70" cy="42" r="30" stroke-width="1.5"/></g>
