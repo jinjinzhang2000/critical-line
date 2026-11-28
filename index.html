@@ -207,6 +207,7 @@ html:lang(en) .epigraph blockquote { font: italic clamp(26px, 3vw, 34px)/1.2 var
 .prod-only { display: none !important; }
 .prod .prod-only { display: inline-flex !important; }
 .panel { padding: 6px 0 2px; }
+
 .panel[hidden] { display: none; }
 
 @media (max-width: 751px) {
@@ -318,7 +319,18 @@ html:lang(en) .epigraph blockquote { font: italic clamp(26px, 3vw, 34px)/1.2 var
 .hud button { background: var(--card); padding: 9px 13px; }
 .hud button[aria-pressed="true"] { background: var(--tiger); border-color: var(--tiger); color: var(--pelt); }
 noscript p { max-width: 40ch; margin: 120px auto; text-align: center; color: var(--muted); }
-</style>
+/* touch screens: give the small controls a finger-sized hit area without changing how they look */
+@media (pointer: coarse) {
+  .tab { min-height: 40px; align-items: center; }
+  .tabs { gap: 0 18px; padding-top: 2px; }
+  .pitch { min-height: 36px; }
+  .bar { height: 40px; }
+  .chap { padding: 10px 12px; }
+  .prodtoggle { padding: 10px 13px; }
+  .copy { padding: 10px 13px; }
+  .essay-link { padding: 8px 4px; margin-top: 4px; }
+  .more summary { min-height: 40px; align-items: center; }
+}</style>
 <script src="content.js?v=motifs"></script>
 </head>
 <body>
@@ -508,13 +520,13 @@ function interp(xs, ys, x) {
 function layout() {
   if (!track) return;
   const W = track.clientWidth;
-  const narrow = W < 720;
+  const narrow = W < 880;   // below this, two columns would leave each card under ~290px; tablets read better in one
   track.classList.add('placed');
   track.classList.toggle('balanced', !narrow);
 
   const lineX = narrow ? 20 : Math.round(W / 2);
   const air = narrow ? 6 : 40;   // clear space between the widest swing and a card
-  const gutter = narrow ? Math.ceil(6 * Z_PEAK) + air : Math.max(120, Math.min(168, lineX - 300));
+  const gutter = narrow ? Math.ceil(6 * Z_PEAK) + air : Math.max(120, Math.min(168, lineX - 340));
   const amp = narrow ? 6 : (gutter - air) / Z_PEAK;
   const cardW = narrow ? Math.min(560, W - (lineX + gutter)) : Math.max(220, Math.min(440, lineX - gutter - 8));
   const centerW = Math.min(540, W - 32);
