@@ -844,8 +844,8 @@ window.ALBUM = {
     "en": "Jazz"
    },
    "music": {
-    "zh": "女声歌曲，蓝调和声。专辑里第一次出现歌词。",
-    "en": "A song for female voice, blues harmony. The first lyrics on the album."
+    "zh": "女声歌曲，蓝调和声。同一句旋律先由人声唱出，再交给萨克斯和钢琴。",
+    "en": "A song for female voice, blues harmony. One melody is sung, then handed to the saxophone and the piano."
    },
    "who": "Toni Morrison",
    "short": "Morrison",
@@ -1089,8 +1089,8 @@ window.ALBUM = {
     "en": "In a finite world, it is already true"
    },
    "story": {
-    "zh": "终曲之后，黎曼主题转入 A 大调，只用 7 个纯律音，从头到尾完整奏完，没有任何悬念。这是黎曼猜想家族里第一个被证明的成员。",
-    "en": "After the finale, the Riemann theme moves to A major and, using only seven just-intonation notes, plays all the way through with no suspense at all. This was the first member of the Riemann hypothesis family to be proved."
+    "zh": "终曲之后，黎曼主题转入 A 大调，只用 7 个纯律音，从头到尾完整奏完，没有任何悬念。在有限域上，这个猜想已经被证明：曲线的情形由 Weil 在 1940 年代完成。",
+    "en": "After the finale, the Riemann theme moves to A major and, using only seven just-intonation notes, plays all the way through with no suspense at all. Over finite fields the conjecture has been proved: Weil settled the case of curves in the 1940s."
    },
    "link": {
     "level": "direct",

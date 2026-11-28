@@ -89,14 +89,16 @@ button { font: inherit; }
 .cover a, .cover img { display: block; width: 100%; }
 .cover img { height: auto; box-shadow: 0 12px 26px -14px rgba(0, 0, 0, .38); }
 .mast-text { display: grid; justify-items: center; text-align: center; }
+/* the cover already carries the title and the eyebrow line, so the text column starts with Riemann's sentence */
+.mast-text .eyebrow, .mast-text h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
 h1 { margin: .15em 0 0; font: 700 clamp(56px, 9vw, 100px)/1.07 var(--serif); letter-spacing: .04em; }
 h1 .sub { display: block; margin-top: 6px; color: var(--muted); }
 h1 .latin { font: italic .37em/1.15 var(--latin); letter-spacing: 0; }
 h1.en { font: 400 clamp(46px, 7vw, 78px)/1.05 var(--latin); letter-spacing: 0; }
 h1 .zhsub { font: 500 .36em/1.4 var(--serif); letter-spacing: .2em; }
 .epigraph { margin: 22px 0 20px; }
-.epigraph blockquote { margin: 0; font: 500 clamp(19px, 2vw, 24px)/1.55 var(--serif); }
-html:lang(en) .epigraph blockquote { font: italic 24px/1.25 var(--latin); }
+.epigraph blockquote { margin: 0; font: 500 clamp(22px, 2.6vw, 30px)/1.5 var(--serif); }
+html:lang(en) .epigraph blockquote { font: italic clamp(26px, 3vw, 34px)/1.2 var(--latin); }
 .epigraph figcaption { margin-top: 1px; font: var(--fs-2)/1.5 var(--sans); color: var(--muted); }
 .hero-play { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 11px 18px; background: var(--ink); color: var(--bg); border: 0; border-radius: 2px; cursor: pointer; }
 .hero-play svg, .av svg { width: 12px; height: 12px; fill: currentColor; }
@@ -186,6 +188,7 @@ html:lang(en) .epigraph blockquote { font: italic 24px/1.25 var(--latin); }
 .story em { font-family: var(--latin); font-size: 1.1em; }
 .music { margin: 0; position: relative; padding-left: 1.5em; font-size: var(--fs-2); color: var(--muted); }
 .music::before { content: "♫"; position: absolute; left: 0; color: var(--zero); }
+.music .soon { display: inline-block; margin-left: .6em; padding: 0 7px; border: 1px solid var(--cardline); border-radius: 999px; font-size: var(--fs-1); line-height: 18px; color: var(--muted); white-space: nowrap; }
 .track .card.kind-theorem {
   --bg: var(--tiger); --ink: var(--pelt); --muted: #2B1A08; --zero: var(--pelt);
   --cardline: rgba(11, 11, 12, .28); --rule: rgba(11, 11, 12, .3);
@@ -305,6 +308,12 @@ html:lang(en) .epigraph blockquote { font: italic 24px/1.25 var(--latin); }
 .read { font: var(--fs-2) var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; }
 .read .value { display: inline-block; }
 .read b { color: var(--ink); font-weight: 500; }
+.read { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 640px) {
+  .hud { background: linear-gradient(to top, var(--bg) 78%, transparent); padding-top: 14px; }
+  .read { font-size: var(--fs-1); }
+  .hud button { padding: 8px 11px; }
+}
 .hudbtns { display: flex; flex-shrink: 0; white-space: nowrap; gap: 8px; pointer-events: auto; }
 .hud button { background: var(--card); padding: 9px 13px; }
 .hud button[aria-pressed="true"] { background: var(--tiger); border-color: var(--tiger); color: var(--pelt); }
@@ -343,13 +352,13 @@ const STR = {
         copy: '复制', copied: '已复制', selected: '已选中，请手动复制', pitch: hz => `播放这个零点的钟声，${hz} 赫兹`,
         facts: '背景', suno: 'Suno 提示词', listen: '完整曲目', listenTo: title => `听《${title}》`, pauseTrack: title => `暂停《${title}》`, relation: '与猜想的关系', tracklist: '曲目', readHow: '黎曼原文与读图说明', method: '关于这张图',
         prodOff: '显示 Suno 提示词（制作用）', prodOn: '隐藏 Suno 提示词', play: '播放', pause: '暂停', seek: '播放进度',
-        trackLabel: '临界线上的零点与曲目', hiddenLabel: '隐藏曲目', rail: '曲目导航',
+        trackLabel: '临界线上的零点与曲目', soon: '录音制作中', hiddenLabel: '隐藏曲目', rail: '曲目导航',
         title: '临界线 The Critical Line', html: 'zh-CN', other: 'EN', otherLabel: 'Switch to English', otherLang: 'en' },
   en: { start: 'Scroll down to travel along the critical line', after: 'The line goes on', on: 'Zero bells · on', off: 'Zero bells · off', na: 'Zero bells unavailable',
         copy: 'Copy', copied: 'Copied', selected: 'Selected, copy it by hand', pitch: hz => `Ring this zero's bell, ${hz} hertz`,
         facts: 'Background', suno: 'Suno prompts', listen: 'Full track', listenTo: title => `Listen to ${title}`, pauseTrack: title => `Pause ${title}`, relation: 'Link to the conjecture', tracklist: 'Tracks', readHow: 'Riemann’s words and a guide to the line', method: 'About this page',
         prodOff: 'Show Suno prompts (for production)', prodOn: 'Hide Suno prompts', play: 'Play', pause: 'Pause', seek: 'Playback position',
-        trackLabel: 'Zeros and tracks on the critical line', hiddenLabel: 'Hidden track', rail: 'Track navigation',
+        trackLabel: 'Zeros and tracks on the critical line', soon: 'Recording in progress', hiddenLabel: 'Hidden track', rail: 'Track navigation',
         title: 'The Critical Line', html: 'en', other: '中文', otherLabel: '切换到中文', otherLang: 'zh' }
 };
 const ICON = {
@@ -438,9 +447,12 @@ function cardHTML(t) {
   const tabs = panels.map(p => `<button class="tab${p.prod ? ' prod-only' : ''}" type="button" data-panel="${p.key}" aria-expanded="${open === p.key}" aria-controls="p-${t.id}-${p.key}">${p.label}</button>`).join('');
   const bodies = panels.map(p => `<div class="panel panel-${p.key}" id="p-${t.id}-${p.key}"${open === p.key ? '' : ' hidden'}>${p.html}</div>`).join('');
   const hiddenTrack = t.kind === 'hidden';
-  const notes = `<p class="lemma">${t.lemmaLabel ? `<span class="lbl">${L(t.lemmaLabel)}</span>` : ''}${L(t.lemma)}${t.kind === 'theorem' ? '<span class="qed">∎</span>' : ''}</p>
+  // Only the conjecture (prelude), the theorem and the proved finite-field case carry a statement;
+  // the chapters in between tell their story without one.
+  const lemma = t.kind === 'zero' ? '' : `<p class="lemma">${t.lemmaLabel ? `<span class="lbl">${L(t.lemmaLabel)}</span>` : ''}${L(t.lemma)}${t.kind === 'theorem' ? '<span class="qed">∎</span>' : ''}</p>`;
+  const notes = `${lemma}
     <p class="story">${L(t.story)}</p>
-    ${t.music ? `<p class="music">${L(t.music)}</p>` : ''}`;
+    ${t.music ? `<p class="music">${L(t.music)}${t.audio ? '' : `<span class="soon">${S.soon}</span>`}</p>` : ''}`;
   const fullPlayer = t.audio ? playerHTML({ src: t.audio, label: S.listen }) : '';
   return `<article class="card kind-${t.kind}" id="tr-${t.id}" data-id="${t.id}"${t.t != null ? ` data-t="${t.t}"` : ''} aria-labelledby="h-${t.id}">
     ${hiddenTrack ? '' : `<div class="zrow"><span class="num">${L(t.num)}</span><span class="coord">${L(t.coord)}</span>${hz
