@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="people.css?v=chapter-art">
+<link rel="stylesheet" href="people.css?v=motifs">
 <style>
 /* Layout: on a wide page the critical line (Re s = 1/2) sits in the middle. Hardy's Z(t) swings
    across it; each zero's card hangs on the side the curve enters after that crossing. Riemann opens
@@ -310,7 +310,7 @@ html:lang(en) .epigraph blockquote { font: italic 24px/1.25 var(--latin); }
 .hud button[aria-pressed="true"] { background: var(--tiger); border-color: var(--tiger); color: var(--pelt); }
 noscript p { max-width: 40ch; margin: 120px auto; text-align: center; color: var(--muted); }
 </style>
-<script src="content.js?v=chapter-art"></script>
+<script src="content.js?v=motifs"></script>
 </head>
 <body>
 <div class="wrap" id="wrap"></div>
@@ -448,12 +448,8 @@ function cardHTML(t) {
     <div class="identity"><div><h2 class="title" id="h-${t.id}">${L(t.title)}</h2>
     <div class="who"><span class="name">${esc(L(t.who))}</span>${t.years ? `<span class="yrs">${L(t.years)}</span>` : ''}</div></div>
       <div class="idea-set">${(t.figures || []).map(f =>
-        `<figure class="idea"><svg viewBox="0 0 144 84" aria-hidden="true"><use href="people.svg#${esc(f.symbol)}"></use></svg><figcaption>${esc(L(f.caption))}</figcaption></figure>`
+        `<figure class="idea"><svg viewBox="0 0 144 84" aria-hidden="true"><use href="people.svg?v=motifs#${esc(f.symbol)}"></use></svg><figcaption>${esc(L(f.caption))}</figcaption></figure>`
       ).join('')}</div></div>
-    ${t.illustration ? `<figure class="chapter-art">
-      <img src="${esc(t.illustration.src)}" alt="${esc(L(t.illustration.alt))}" width="1440" height="960" loading="lazy">
-      <figcaption>${esc(L(t.illustration.caption))}</figcaption>
-    </figure>` : ''}
     ${hiddenTrack ? fullPlayer : notes}
     ${hiddenTrack ? `<details class="more"><summary>${lang === 'zh' ? '曲目手记' : 'Track notes'}</summary>${notes}` : fullPlayer}
     ${t.player ? playerHTML(t.player) : ''}

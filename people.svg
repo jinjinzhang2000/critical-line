@@ -18,6 +18,16 @@
     <text x="61" y="51" fill="currentColor" font-size="29" font-style="italic">G</text>
     <path d="M83 44h25c22 0 20 31-2 31H71q-6 0-6-7v-8m-5 5 5-6 5 6" fill="none" stroke="var(--accent)" stroke-width="2"/>
   </symbol>
+  <symbol id="fitzgerald" viewBox="0 0 144 84">
+    <!-- The eye crosses the bay to a single light on the opposite shore. -->
+    <path d="M14 55h20l13 11H14zM130 35h-21l-13 9h34z" fill="currentColor" opacity=".12"/>
+    <path d="M14 55h20l13 11H14m116-31h-21l-13 9h34" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round"/>
+    <path d="M29 48l61-21" stroke="currentColor" stroke-width="1.3" stroke-dasharray="3 4" opacity=".48"/>
+    <circle cx="101" cy="23" r="5.2" fill="var(--green-light)"/>
+    <circle cx="101" cy="23" r="10" fill="none" stroke="var(--green-light)" stroke-width="1.3" opacity=".55"/>
+    <path d="M95 52h12m-16 6h20m-17 6h14" stroke="var(--green-light)" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M55 58h20m-11 12h18" stroke="currentColor" opacity=".38" stroke-linecap="round"/>
+  </symbol>
   <symbol id="nash" viewBox="0 0 144 84">
     <path d="M26 9v60h91" fill="none" stroke="currentColor" opacity=".5"/>
     <path d="M30 58L112 17" stroke="currentColor" stroke-width="2"/>
@@ -56,6 +66,14 @@
     <g fill="none" stroke="currentColor" stroke-width="1.5"><rect x="11" y="25" width="41" height="32" rx="2"/><rect x="89" y="11" width="44" height="60" rx="2"/><path d="M89 26h44m-44 15h44m-44 15h44"/></g>
     <g fill="none" stroke="var(--accent)" stroke-width="1.8"><path d="M54 33h28l-4-4m4 4-4 4m8 12H57l4-4m-4 4 4 4"/></g>
     <g fill="currentColor" font-family="monospace" font-size="10" text-anchor="middle"><text x="31" y="45">CPU</text><text x="111" y="22">LOAD</text><text x="111" y="37">ADD</text><text x="111" y="52">0011</text><text x="111" y="67">0101</text></g>
+  </symbol>
+  <symbol id="morrison" viewBox="0 0 144 84">
+    <!-- Folded shapes suggest a bird, and open arcs suggest the hands holding it. -->
+    <path d="M45 45l15-12 9 3 13-16h12l9 9-9 3-8 12-20 6z" fill="var(--accent)" opacity=".18"/>
+    <path d="M45 45l15-12 9 3 13-16h12l9 9-9 3-8 12-20 6z" fill="none" stroke="var(--accent)" stroke-width="2.1" stroke-linejoin="round"/>
+    <path d="M69 36l-4-16 19 17-18 13" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linejoin="round"/>
+    <circle cx="91" cy="26" r="1.7" fill="var(--accent)"/>
+    <path d="M22 47l14 10q15 14 35 14h11m40-24-14 10q-9 8-18 10M29 45l17 8m69-8-17 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
   </symbol>
   <symbol id="weil" viewBox="0 0 144 84">
     <g fill="none" stroke="currentColor"><path d="M25 42h94M70 5v73" opacity=".45"/><circle cx="70" cy="42" r="30" stroke-width="1.5"/></g>

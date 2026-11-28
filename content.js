@@ -370,17 +370,15 @@ window.ALBUM = {
     }
    ],
    "bell": "materials/bell-03-III-Fitzgerald.mp3",
-   "illustration": {
-    "src": "illustrations/fitzgerald-green-light.jpg",
-    "alt": {
-     "zh": "暮色中，身穿浅色礼服的盖茨比望向海湾对岸。码头的绿灯在水中投下一道倒影。",
-     "en": "At dusk, Gatsby in a cream dinner jacket looks across the bay toward a green dock light and its reflection."
-    },
-    "caption": {
-     "zh": "《了不起的盖茨比》· 海湾对岸的绿灯",
-     "en": "The Great Gatsby · The green light across the bay"
+   "figures": [
+    {
+     "symbol": "fitzgerald",
+     "caption": {
+      "zh": "海湾对岸的绿灯",
+      "en": "Gatsby’s green light"
+     }
     }
-   }
+   ]
   },
   {
    "id": "nash",
@@ -915,17 +913,15 @@ window.ALBUM = {
     }
    },
    "bell": "materials/bell-09-VIII-Morrison.mp3",
-   "illustration": {
-    "src": "illustrations/morrison-bird-in-hand.jpg",
-    "alt": {
-     "zh": "一只小鸟栖在年轻人摊开的手掌上，老妇人在窗边静静聆听。",
-     "en": "A small bird rests in a young person’s open palm as an elderly woman listens by a window."
-    },
-    "caption": {
-     "zh": "诺贝尔演讲 · 掌中之鸟",
-     "en": "Nobel lecture · The bird in their hands"
+   "figures": [
+    {
+     "symbol": "morrison",
+     "caption": {
+      "zh": "掌中之鸟",
+      "en": "The bird in their hands"
+     }
     }
-   }
+   ]
   },
   {
    "id": "theorem",

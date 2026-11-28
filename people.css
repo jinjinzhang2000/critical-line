@@ -1,5 +1,5 @@
 .idea-set { display: flex; align-items: flex-start; flex-wrap: wrap; gap: .55rem; }
-.idea { --accent: var(--zero, var(--link)); --ground: var(--bg); margin: 0; color: var(--ink); width: 7.7rem; max-width: 100%; }
+.idea { --green-light: light-dark(#23774d, #6dc797); --accent: var(--zero, var(--link)); --ground: var(--bg); margin: 0; color: var(--ink); width: 7.7rem; max-width: 100%; }
 .idea svg { display: block; width: 100%; height: auto; }
 .idea figcaption { margin-top: .25rem; text-align: center; color: var(--muted, var(--ink)); font: 400 .76rem/1.55 system-ui, sans-serif; text-wrap: balance; }
 .identity { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .4rem .75rem; }
@@ -14,13 +14,3 @@ article > h2 { clear: both; }
   article > aside.idea-set { float: none; max-width: 100%; width: fit-content; margin: 1rem 0 .6rem; }
   article > aside.idea-set .idea { flex: 0 1 7.2rem; }
 }
-
-.chapter-art { margin: 1rem 0; min-width: 0; }
-.chapter-art img { display: block; width: 100%; height: auto; }
-.chapter-art figcaption {
-  margin-top: .4rem;
-  color: var(--muted, var(--ink));
-  font: 400 .8rem/1.5 system-ui, sans-serif;
-}
-.card .chapter-art { margin: .45rem 0 .3rem; }
-article > .chapter-art { clear: both; margin: 1.6rem 0 1rem; }
