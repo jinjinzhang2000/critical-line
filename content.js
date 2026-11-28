@@ -374,8 +374,8 @@ window.ALBUM = {
     {
      "symbol": "fitzgerald",
      "caption": {
-      "zh": "盖茨比隔湾遥望的绿灯",
-      "en": "Gatsby’s green light across the bay"
+      "zh": "《了不起的盖茨比》· 海湾对岸的绿灯",
+      "en": "The Great Gatsby · The green light across the bay"
      }
     }
    ]
@@ -917,8 +917,8 @@ window.ALBUM = {
     {
      "symbol": "morrison",
      "caption": {
-      "zh": "《宠儿》里记忆萦绕的 124 号",
-      "en": "124, the house haunted by memory in Beloved"
+      "zh": "诺贝尔演讲 · 掌中之鸟",
+      "en": "Nobel lecture · The bird in their hands"
      }
     }
    ]
