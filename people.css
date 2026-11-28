@@ -1,0 +1,16 @@
+.idea-set { display: flex; align-items: flex-start; flex-wrap: wrap; gap: .55rem; }
+.idea { --accent: var(--zero, var(--link)); --ground: var(--bg); margin: 0; color: var(--ink); width: 7.7rem; max-width: 100%; }
+.idea svg { display: block; width: 100%; height: auto; }
+.idea figcaption { margin-top: .25rem; text-align: center; color: var(--muted, var(--ink)); font: 400 .76rem/1.55 system-ui, sans-serif; text-wrap: balance; }
+.identity { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .4rem .75rem; }
+.identity > div:first-child { flex: 1 1 9rem; }
+.identity .idea { width: 6.4rem; }
+.identity .idea-set { max-width: 100%; }
+article > aside.idea-set { float: right; clear: right; margin: .45rem 0 .6rem 1.35rem; padding-left: .5rem; border-left: 1px solid var(--rule); max-width: 44%; }
+article > aside.idea-set .idea { flex: 1 1 6rem; }
+article > aside.idea-set + p { display: flow-root; }
+article > h2 { clear: both; }
+@media (max-width: 540px) {
+  article > aside.idea-set { float: none; max-width: 100%; width: fit-content; margin: 1rem 0 .6rem; }
+  article > aside.idea-set .idea { flex: 0 1 7.2rem; }
+}

@@ -110,7 +110,16 @@ window.ALBUM = {
      "zh": "<section class=\"st\"><div class=\"sl\">结尾 · 德语低语</div><p class=\"en\">Es ist sehr wahrscheinlich, dass alle Wurzeln reell sind.</p><p class=\"zh\">很可能所有的根都是实数。</p></section><p class=\"lnote\">黎曼 1859 年论文的原话。“根”指 ξ(t) 的根，s = ½ + it；根是实数，就是零点在临界线上。</p>",
      "en": "<section class=\"st\"><div class=\"sl\">Ending · German, whispered</div><p class=\"en\">Es ist sehr wahrscheinlich, dass alle Wurzeln reell sind.</p><p class=\"zh\">It is very probable that all the roots are real.</p></section><p class=\"lnote\">Riemann’s own words from 1859. The “roots” are those of ξ(t), with s = ½ + it; real roots mean zeros on the critical line.</p>"
     }
-   }
+   },
+   "figures": [
+    {
+     "symbol": "riemann",
+     "caption": {
+      "zh": "临界线上的零点",
+      "en": "Zeros on the critical line"
+     }
+    }
+   ]
   },
   {
    "id": "einstein",
@@ -188,7 +197,16 @@ window.ALBUM = {
     }
    ],
    "bell": "materials/bell-01-I-Einstein.mp3",
-   "audio": "tracks/einstein.mp3"
+   "audio": "tracks/einstein.mp3",
+   "figures": [
+    {
+     "symbol": "einstein",
+     "caption": {
+      "zh": "光锥与时空",
+      "en": "The light cone"
+     }
+    }
+   ]
   },
   {
    "id": "godel",
@@ -265,7 +283,16 @@ window.ALBUM = {
      }
     }
    ],
-   "bell": "materials/bell-02-II-Godel.mp3"
+   "bell": "materials/bell-02-II-Godel.mp3",
+   "figures": [
+    {
+     "symbol": "godel",
+     "caption": {
+      "zh": "谈论自身的命题",
+      "en": "A statement about itself"
+     }
+    }
+   ]
   },
   {
    "id": "fitzgerald",
@@ -342,7 +369,16 @@ window.ALBUM = {
      }
     }
    ],
-   "bell": "materials/bell-03-III-Fitzgerald.mp3"
+   "bell": "materials/bell-03-III-Fitzgerald.mp3",
+   "figures": [
+    {
+     "symbol": "fitzgerald",
+     "caption": {
+      "zh": "盖茨比隔湾遥望的绿灯",
+      "en": "Gatsby’s green light across the bay"
+     }
+    }
+   ]
   },
   {
    "id": "nash",
@@ -419,7 +455,16 @@ window.ALBUM = {
      }
     }
    ],
-   "bell": "materials/bell-04-IV-Nash.mp3"
+   "bell": "materials/bell-04-IV-Nash.mp3",
+   "figures": [
+    {
+     "symbol": "nash",
+     "caption": {
+      "zh": "最佳回应的交点",
+      "en": "Where best responses meet"
+     }
+    }
+   ]
   },
   {
    "id": "robeson",
@@ -506,7 +551,16 @@ window.ALBUM = {
      "en": "<section class=\"st\"><div class=\"sl\">Verse 1</div><p class=\"en\">Down on Witherspoon Street, where my father preached the Word,<br/>The college bells were ringing, but my name was never heard.<br/>I stood outside the iron gate and sang into the night,<br/>Every voice is counted, every soul is on the line.</p></section><section class=\"st\"><div class=\"sl\">Chorus · call and response</div><p class=\"en\">Is there one left out?<br/><span class=\"resp\">(Not one, not one)</span><br/>Is there one left out?<br/><span class=\"resp\">(Not one, not one)</span><br/>Every one is standing on the line,<br/>Not one, Lord, not one.</p></section><section class=\"st\"><div class=\"sl\">Verse 2</div><p class=\"en\">They told me, son, the road is long, this door is not for you,<br/>So I carried my father's music to the river and on through.<br/>I sang it on the stages, I sang it across the sea,<br/>And every note I gave away came walking back to me.</p></section><section class=\"st\"><div class=\"sl\">Chorus</div><p class=\"en\">Is there one left out?<br/><span class=\"resp\">(Not one, not one)</span><br/>Is there one left out?<br/><span class=\"resp\">(Not one, not one)</span><br/>Every one is standing on the line,<br/>Not one, Lord, not one.</p></section><section class=\"st\"><div class=\"sl\">Bridge · spoken, low</div><p class=\"en\">My father was born in chains.<br/>I was born free, on Witherspoon Street.</p></section><section class=\"st\"><div class=\"sl\">Final chorus · major key, choir humming</div><p class=\"en\">Is there one left out?<br/><span class=\"resp\">(Not one)</span><br/>Every one is standing on the line,<br/>Not one, Lord, not one.</p></section><p class=\"lnote\">Original lyrics, drawn from his life: his father was born enslaved, escaped, and became pastor of the Witherspoon Street church.</p>"
     }
    },
-   "bell": "materials/bell-05-V-Robeson.mp3"
+   "bell": "materials/bell-05-V-Robeson.mp3",
+   "figures": [
+    {
+     "symbol": "robeson",
+     "caption": {
+      "zh": "为民权歌唱",
+      "en": "A voice for civil rights"
+     }
+    }
+   ]
   },
   {
    "id": "montgomery-dyson",
@@ -583,7 +637,23 @@ window.ALBUM = {
      }
     }
    ],
-   "bell": "materials/bell-06-Interlude-1972.mp3"
+   "bell": "materials/bell-06-Interlude-1972.mp3",
+   "figures": [
+    {
+     "symbol": "montgomery",
+     "caption": {
+      "zh": "蒙哥马利 · 零点间距",
+      "en": "Montgomery · Zero spacings"
+     }
+    },
+    {
+     "symbol": "dyson",
+     "caption": {
+      "zh": "戴森 · 能级排斥",
+      "en": "Dyson · Level repulsion"
+     }
+    }
+   ]
   },
   {
    "id": "turing",
@@ -660,7 +730,16 @@ window.ALBUM = {
      }
     }
    ],
-   "bell": "materials/bell-07-VI-Turing.mp3"
+   "bell": "materials/bell-07-VI-Turing.mp3",
+   "figures": [
+    {
+     "symbol": "turing",
+     "caption": {
+      "zh": "逐格读写的纸带",
+      "en": "A tape read one cell at a time"
+     }
+    }
+   ]
   },
   {
    "id": "von-neumann",
@@ -697,8 +776,8 @@ window.ALBUM = {
     "en": "Thought can be built into a machine"
    },
    "story": {
-    "zh": "他把程序和数据放进同一块存储器。今天的每一台计算机，包括写出证明的那一台，都沿用这个结构。1938 年他想留 Turing 在 Princeton 做助手，Turing 回了英国。",
-    "en": "He put the program and the data in the same memory. Every computer today uses that design, including the one that wrote the proof. In 1938 he offered Turing a job as his assistant in Princeton; Turing went back to England."
+    "zh": "他把程序和数据放进同一块存储器。1938 年，他想留图灵在普林斯顿做助手，图灵回了英国。",
+    "en": "He put instructions and data in the same memory. In 1938 he offered Turing a job at Princeton. Turing went back to England."
    },
    "link": {
     "level": "indirect",
@@ -737,7 +816,16 @@ window.ALBUM = {
      }
     }
    ],
-   "bell": "materials/bell-08-VII-vonNeumann.mp3"
+   "bell": "materials/bell-08-VII-vonNeumann.mp3",
+   "figures": [
+    {
+     "symbol": "von-neumann",
+     "caption": {
+      "zh": "指令与数据共用内存",
+      "en": "Instructions and data in shared memory"
+     }
+    }
+   ]
   },
   {
    "id": "morrison",
@@ -809,8 +897,8 @@ window.ALBUM = {
       "en": "Riemann hypothesis"
      },
      "text": {
-      "zh": "没有关系。她代表语言，而证明这个猜想的 AI，正是从人类的语言中学会思考的。",
-      "en": "No link. She stands for language, and the AI that proved the conjecture learned to think from human language."
+      "zh": "她的作品与黎曼猜想没有直接关系。本曲借她写语言如何留存。到了终章，一位毕业生也将从前人留下的一句话重新问起。",
+      "en": "Her work has no direct connection to the hypothesis. This chapter asks how words outlive their speakers. In the finale, a graduate picks up a question left on the page long ago."
      }
     }
    ],
@@ -824,7 +912,16 @@ window.ALBUM = {
      "en": "<section class=\"st\"><div class=\"sl\">Verse 1</div><p class=\"en\">Mama kept her stories in a cedar box of words,<br/>Sang them over dishwater, sang them to the birds.<br/>Every name she gave me was a lamp against the dark,<br/>Said, baby, if they will not hear you, go and leave a mark.</p></section><section class=\"st\"><div class=\"sl\">Chorus</div><p class=\"en\">We die, that's the one thing certain,<br/>But we make words, and the words go on.<br/>Line by line is how they'll measure,<br/>Line by line, long after we're gone.</p></section><section class=\"st\"><div class=\"sl\">Verse 2</div><p class=\"en\">I taught them in a lecture hall, I wrote them in the night,<br/>Long sentences that wander, short ones like a light.<br/>Now a machine is reading every page we ever made,<br/>Learning how to wonder from the questions that we prayed.</p></section><section class=\"st\"><div class=\"sl\">Chorus</div><p class=\"en\">We die, that's the one thing certain,<br/>But we make words, and the words go on.<br/>Line by line is how they'll measure,<br/>Line by line, long after we're gone.</p></section><section class=\"st\"><div class=\"sl\">Saxophone, then piano</div><p class=\"en\"><span class=\"resp\">(the chorus melody, repeated by each instrument alone)</span></p></section><section class=\"st\"><div class=\"sl\">Bridge · slower, almost spoken</div><p class=\"en\">Somebody asked a question a hundred and sixty years ago,<br/>Nobody lived to hear the answer, but the question learned to grow.<br/>Write it down, write it down,<br/>Somebody's gonna know.</p></section><section class=\"st\"><div class=\"sl\">Final chorus · voice, saxophone and piano together</div><p class=\"en\">We die, that's the one thing certain,<br/>But we make words, and the words go on.<br/>Line by line is how they'll measure,<br/>Line by line, long after we're gone.</p></section><p class=\"lnote\">Original lyrics, with no quotation from her writing; the chorus paraphrases her 1993 Nobel lecture.</p>"
     }
    },
-   "bell": "materials/bell-09-VIII-Morrison.mp3"
+   "bell": "materials/bell-09-VIII-Morrison.mp3",
+   "figures": [
+    {
+     "symbol": "morrison",
+     "caption": {
+      "zh": "《宠儿》里记忆萦绕的 124 号",
+      "en": "124, the house haunted by memory in Beloved"
+     }
+    }
+   ]
   },
   {
    "id": "theorem",
@@ -842,18 +939,27 @@ window.ALBUM = {
     "zh": "证毕",
     "en": "Q.E.D."
    },
-   "music": null,
-   "who": "2026",
+   "music": {
+    "zh": "电子音先奏出黎曼的主题，弦乐从中接过旋律。待众声渐息，最后一个音留给 Mercer 街的小提琴。",
+    "en": "Electronics state Riemann’s theme and the strings take it up. As the other voices fall away, the violin from Mercer Street has the last note."
+   },
+   "who": {
+    "zh": "一位普林斯顿毕业生与 Claude",
+    "en": "A Princeton graduate and Claude"
+   },
    "short": "2026",
-   "years": null,
+   "years": {
+    "zh": "2026 · 虚构终章",
+    "en": "2026 · Fictional finale"
+   },
    "lemmaLabel": null,
    "lemma": {
     "zh": "所有非平凡零点都在临界线上。",
     "en": "Every nontrivial zero lies on the critical line."
    },
    "story": {
-    "zh": "167 年后，证明由一台机器写出。它学会思考的方式，来自这些人留下的语言。终曲由电子音色开始，乐器依次加入，最后一个音交还给第一章的小提琴。",
-    "en": "167 years later, the proof was written by a machine. It learned to think from the language these people left behind. The finale begins with electronic sound, the instruments enter one by one, and the last note goes back to the violin of the first chapter."
+    "zh": "毕业多年，一位普林斯顿校友又翻开了黎曼的论文。读到卡住的地方，便把那一页交给 Claude。Claude 补上一行推导。毕业生圈出其中一个条件，换了一种证法，交还给 Claude 再往下推。最后一页上，已经很难分清哪一行的念头最早来自谁。黎曼当年留下的那句话，终于有了下文。",
+    "en": "Years after leaving Princeton, a graduate opens Riemann’s paper again. At a stubborn passage, the graduate passes the page to Claude. Claude adds a line of reasoning. The graduate circles an assumption, tries a different argument, and passes it back to Claude to carry further. By the last page it is hard to say where any one idea began. The sentence Riemann left unfinished finally has its ending."
    },
    "lyrics": {
     "label": {
@@ -916,7 +1022,38 @@ window.ALBUM = {
     ]
    },
    "bell": "materials/bell-10-Finale-2026.mp3",
-   "audio": "tracks/theorem.mp3"
+   "audio": "tracks/theorem.mp3",
+   "figures": [
+    {
+     "symbol": "proof",
+     "caption": {
+      "zh": "同一页上的两种笔迹",
+      "en": "Two hands on one proof"
+     }
+    }
+   ],
+   "facts": [
+    {
+     "label": {
+      "zh": "另一位校友",
+      "en": "Another Princeton graduate"
+     },
+     "text": {
+      "zh": "Dario Amodei 于 2011 年在普林斯顿获得物理学博士学位，后来与同事共同创办了开发 Claude 的 Anthropic。<a href=\"https://www.princeton.edu/news/2023/09/12/time-magazines-time100-artificial-intelligence-list-honors-six-princetonians\">普林斯顿大学校史资料</a>",
+      "en": "Dario Amodei, a co-founder of Anthropic, the company behind Claude, earned his physics Ph.D. at Princeton in 2011. <a href=\"https://www.princeton.edu/news/2023/09/12/time-magazines-time100-artificial-intelligence-list-honors-six-princetonians\">Princeton profile</a>"
+     }
+    },
+    {
+     "label": {
+      "zh": "创作设定",
+      "en": "About the finale"
+     },
+     "text": {
+      "zh": "毕业生与 Claude 合作完成证明，是本曲虚构的情节。现实中的黎曼猜想仍待证明。<a href=\"https://www.claymath.org/millennium/riemann-hypothesis/\">克雷数学研究所</a>",
+      "en": "The joint proof belongs to the fictional finale. The Riemann hypothesis remains open. <a href=\"https://www.claymath.org/millennium/riemann-hypothesis/\">Clay Mathematics Institute</a>"
+     }
+    }
+   ]
   },
   {
    "id": "weil",
@@ -1005,7 +1142,16 @@ window.ALBUM = {
      }
     }
    },
-   "audio": "tracks/weil.mp3"
+   "audio": "tracks/weil.mp3",
+   "figures": [
+    {
+     "symbol": "weil",
+     "caption": {
+      "zh": "半径为 √q 的圆 · 弗罗贝尼乌斯特征值",
+      "en": "Frobenius eigenvalues on the circle of radius √q"
+     }
+    }
+   ]
   }
  ],
  "hiddenEyebrow": {
